@@ -1,0 +1,1502 @@
+{
+  "experiment": "ab-composicion",
+  "fixtures_version": "1",
+  "generated_at": "2026-12-15T21:37:28.381557+00:00",
+  "workspaces_dir": "/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4",
+  "model": "openai/gpt-4o-mini",
+  "base_url": "https://openrouter.ai/api/v1",
+  "response_format": "json_schema",
+  "price_per_million_tokens": 0.15,
+  "repair_budget": 2,
+  "repeats": 2,
+  "verdict": {
+    "rule": "gana el modo que pasa los criterios en más tareas; si los dos pasan en las mismas, empatan",
+    "winner": "single_agent",
+    "tasks_passed": {
+      "single_agent": 6,
+      "team_contract": 4
+    },
+    "tasks_total": 7,
+    "sentence": "Gana el agente solo: pasa los criterios en 6 de 7 tareas, frente a 4 de 7 del equipo con contrato."
+  },
+  "tasks": [
+    {
+      "task_id": "suma",
+      "title": "Suma",
+      "difficulty": "trivial",
+      "size": "pequena",
+      "units": 1,
+      "criteria": [
+        "python3 -c \"from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0\""
+      ],
+      "modes": {
+        "single_agent": {
+          "members": [
+            "ag-1"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 343,
+                "output": 30,
+                "total": 373
+              },
+              "cost": 5.6e-05,
+              "duration_seconds": 1.2081550000002608,
+              "files": [
+                "sumar.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            },
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 343,
+                "output": 30,
+                "total": 373
+              },
+              "cost": 5.6e-05,
+              "duration_seconds": 1.2885815000045113,
+              "files": [
+                "sumar.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            }
+          ]
+        },
+        "team_contract": {
+          "members": [
+            "ag-1",
+            "ag-2",
+            "ag-6"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 319,
+                "output": 30,
+                "total": 349
+              },
+              "cost": 5.2e-05,
+              "duration_seconds": 1.2434074589982629,
+              "files": [
+                "sumar.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 319,
+                "output": 30,
+                "total": 349
+              },
+              "cost": 5.2e-05,
+              "duration_seconds": 1.1705602500005625,
+              "files": [
+                "sumar.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "single_agent": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 373.0,
+          "cost": 5.6e-05,
+          "duration_seconds": 1.248
+        },
+        "team_contract": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 349.0,
+          "cost": 5.2e-05,
+          "duration_seconds": 1.207
+        }
+      }
+    },
+    {
+      "task_id": "calculadora",
+      "title": "Calculadora",
+      "difficulty": "facil",
+      "size": "pequena",
+      "units": 3,
+      "criteria": [
+        "python3 -c \"from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4\""
+      ],
+      "modes": {
+        "single_agent": {
+          "members": [
+            "ag-1"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 430,
+                "output": 141,
+                "total": 571
+              },
+              "cost": 8.6e-05,
+              "duration_seconds": 2.2065652500023134,
+              "files": [
+                "sumar_restar.py",
+                "multiplicar_dividir.py",
+                "calculadora.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            },
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 430,
+                "output": 141,
+                "total": 571
+              },
+              "cost": 8.6e-05,
+              "duration_seconds": 3.8615952499967534,
+              "files": [
+                "sumar_restar.py",
+                "multiplicar_dividir.py",
+                "calculadora.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            }
+          ]
+        },
+        "team_contract": {
+          "members": [
+            "ag-1",
+            "ag-2",
+            "ag-6"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 3,
+              "retries": 0,
+              "tokens": {
+                "input": 1172,
+                "output": 214,
+                "total": 1386
+              },
+              "cost": 0.000208,
+              "duration_seconds": 5.691521999993711,
+              "files": [
+                "sumar_restar.py",
+                "multiplicar_dividir.py",
+                "calculadora.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u2",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u3",
+                  "agent_id": "ag-6",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "passed": true,
+              "attempts": 3,
+              "retries": 0,
+              "tokens": {
+                "input": 1172,
+                "output": 214,
+                "total": 1386
+              },
+              "cost": 0.000208,
+              "duration_seconds": 5.639401833002921,
+              "files": [
+                "sumar_restar.py",
+                "multiplicar_dividir.py",
+                "calculadora.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u2",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u3",
+                  "agent_id": "ag-6",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "single_agent": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 571.0,
+          "cost": 8.6e-05,
+          "duration_seconds": 3.034
+        },
+        "team_contract": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 3.0,
+          "retries": 0.0,
+          "tokens": 1386.0,
+          "cost": 0.000208,
+          "duration_seconds": 5.665
+        }
+      }
+    },
+    {
+      "task_id": "iban",
+      "title": "IBAN",
+      "difficulty": "media",
+      "size": "pequena",
+      "units": 1,
+      "criteria": [
+        "python3 -c \"from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'\"",
+        "python3 -c \"from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\""
+      ],
+      "modes": {
+        "single_agent": {
+          "members": [
+            "ag-1"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 424,
+                "output": 158,
+                "total": 582
+              },
+              "cost": 8.7e-05,
+              "duration_seconds": 2.861555542011047,
+              "files": [
+                "iban.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                },
+                {
+                  "criterion": "python3 -c \"from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            },
+            {
+              "passed": true,
+              "attempts": 2,
+              "retries": 1,
+              "tokens": {
+                "input": 937,
+                "output": 235,
+                "total": 1172
+              },
+              "cost": 0.000176,
+              "duration_seconds": 4.110535208004876,
+              "files": [
+                "iban.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                },
+                {
+                  "criterion": "python3 -c \"from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            }
+          ]
+        },
+        "team_contract": {
+          "members": [
+            "ag-1",
+            "ag-3",
+            "ag-6"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 337,
+                "output": 96,
+                "total": 433
+              },
+              "cost": 6.5e-05,
+              "duration_seconds": 1.9311200420052046,
+              "files": [
+                "iban.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                },
+                {
+                  "criterion": "python3 -c \"from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\"",
+                  "passed": false,
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/iban/team_contract/r1/iban.py)"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "passed": false,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 337,
+                "output": 97,
+                "total": 434
+              },
+              "cost": 6.5e-05,
+              "duration_seconds": 1.8669857089989819,
+              "files": [
+                "iban.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                },
+                {
+                  "criterion": "python3 -c \"from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\"",
+                  "passed": false,
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/iban/team_contract/r2/iban.py)"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "single_agent": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.5,
+          "retries": 0.5,
+          "tokens": 877.0,
+          "cost": 0.000131,
+          "duration_seconds": 3.486
+        },
+        "team_contract": {
+          "runs": 2,
+          "runs_passed": 0,
+          "passed": false,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 433.5,
+          "cost": 6.5e-05,
+          "duration_seconds": 1.899
+        }
+      }
+    },
+    {
+      "task_id": "notas",
+      "title": "Notas",
+      "difficulty": "media",
+      "size": "pequena",
+      "units": 2,
+      "criteria": [
+        "python3 -c \"from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto\""
+      ],
+      "modes": {
+        "single_agent": {
+          "members": [
+            "ag-2"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 377,
+                "output": 173,
+                "total": 550
+              },
+              "cost": 8.2e-05,
+              "duration_seconds": 2.7150132910028333,
+              "files": [
+                "estadisticas.py",
+                "informe.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            },
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 377,
+                "output": 173,
+                "total": 550
+              },
+              "cost": 8.2e-05,
+              "duration_seconds": 2.9257985840085894,
+              "files": [
+                "estadisticas.py",
+                "informe.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            }
+          ]
+        },
+        "team_contract": {
+          "members": [
+            "ag-2",
+            "ag-6",
+            "ag-1"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 2,
+              "retries": 0,
+              "tokens": {
+                "input": 728,
+                "output": 175,
+                "total": 903
+              },
+              "cost": 0.000135,
+              "duration_seconds": 3.61467912500666,
+              "files": [
+                "estadisticas.py",
+                "informe.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u2",
+                  "agent_id": "ag-6",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "passed": true,
+              "attempts": 2,
+              "retries": 0,
+              "tokens": {
+                "input": 728,
+                "output": 182,
+                "total": 910
+              },
+              "cost": 0.000137,
+              "duration_seconds": 3.9443177500070306,
+              "files": [
+                "estadisticas.py",
+                "informe.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u2",
+                  "agent_id": "ag-6",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "single_agent": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 550.0,
+          "cost": 8.2e-05,
+          "duration_seconds": 2.82
+        },
+        "team_contract": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 2.0,
+          "retries": 0.0,
+          "tokens": 906.5,
+          "cost": 0.000136,
+          "duration_seconds": 3.779
+        }
+      }
+    },
+    {
+      "task_id": "login",
+      "title": "Login",
+      "difficulty": "dificil",
+      "size": "pequena",
+      "units": 1,
+      "criteria": [
+        "python3 -c \"from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False\""
+      ],
+      "modes": {
+        "single_agent": {
+          "members": [
+            "ag-4"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 410,
+                "output": 241,
+                "total": 651
+              },
+              "cost": 9.8e-05,
+              "duration_seconds": 3.589340833001188,
+              "files": [
+                "auth.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            },
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 410,
+                "output": 212,
+                "total": 622
+              },
+              "cost": 9.3e-05,
+              "duration_seconds": 3.04363304200524,
+              "files": [
+                "auth.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            }
+          ]
+        },
+        "team_contract": {
+          "members": [
+            "ag-4",
+            "ag-6",
+            "ag-5"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 362,
+                "output": 95,
+                "total": 457
+              },
+              "cost": 6.9e-05,
+              "duration_seconds": 2.0659864579938585,
+              "files": [
+                "auth.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-4",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 362,
+                "output": 97,
+                "total": 459
+              },
+              "cost": 6.9e-05,
+              "duration_seconds": 1.851545083001838,
+              "files": [
+                "auth.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-4",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "single_agent": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 636.5,
+          "cost": 9.5e-05,
+          "duration_seconds": 3.316
+        },
+        "team_contract": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 458.0,
+          "cost": 6.9e-05,
+          "duration_seconds": 1.959
+        }
+      }
+    },
+    {
+      "task_id": "csv",
+      "title": "CSV",
+      "difficulty": "dificil",
+      "size": "pequena",
+      "units": 3,
+      "criteria": [
+        "python3 -c \"from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\""
+      ],
+      "modes": {
+        "single_agent": {
+          "members": [
+            "ag-3"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 459,
+                "output": 199,
+                "total": 658
+              },
+              "cost": 9.9e-05,
+              "duration_seconds": 2.923222083001747,
+              "files": [
+                "parser.py",
+                "agregado.py",
+                "render.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            },
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 459,
+                "output": 199,
+                "total": 658
+              },
+              "cost": 9.9e-05,
+              "duration_seconds": 3.1247409999923548,
+              "files": [
+                "parser.py",
+                "agregado.py",
+                "render.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            }
+          ]
+        },
+        "team_contract": {
+          "members": [
+            "ag-3",
+            "ag-5",
+            "ag-2"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "attempts": 5,
+              "retries": 2,
+              "tokens": {
+                "input": 2356,
+                "output": 281,
+                "total": 2637
+              },
+              "cost": 0.000396,
+              "duration_seconds": 7.414133708996815,
+              "files": [
+                "parser.py",
+                "agregado.py",
+                "render.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\"",
+                  "passed": false,
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\n                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\nAssertionError"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-3",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u2",
+                  "agent_id": "ag-5",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u3",
+                  "agent_id": "ag-2",
+                  "status": "escalada",
+                  "attempts": 3,
+                  "reason": "la unidad agotó sus reintentos"
+                }
+              ]
+            },
+            {
+              "passed": false,
+              "attempts": 5,
+              "retries": 2,
+              "tokens": {
+                "input": 2356,
+                "output": 280,
+                "total": 2636
+              },
+              "cost": 0.000395,
+              "duration_seconds": 7.191136708002887,
+              "files": [
+                "parser.py",
+                "agregado.py",
+                "render.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\"",
+                  "passed": false,
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\n                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\nAssertionError"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-3",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u2",
+                  "agent_id": "ag-5",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u3",
+                  "agent_id": "ag-2",
+                  "status": "escalada",
+                  "attempts": 3,
+                  "reason": "la unidad agotó sus reintentos"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "single_agent": {
+          "runs": 2,
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 658.0,
+          "cost": 9.9e-05,
+          "duration_seconds": 3.024
+        },
+        "team_contract": {
+          "runs": 2,
+          "runs_passed": 0,
+          "passed": false,
+          "attempts": 5.0,
+          "retries": 2.0,
+          "tokens": 2636.5,
+          "cost": 0.000396,
+          "duration_seconds": 7.303
+        }
+      }
+    },
+    {
+      "task_id": "gestor",
+      "title": "Gestor de tareas en memoria",
+      "difficulty": "dificil",
+      "size": "grande",
+      "units": 8,
+      "criteria": [
+        "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\""
+      ],
+      "modes": {
+        "single_agent": {
+          "members": [
+            "ag-1"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "attempts": 2,
+              "retries": 1,
+              "tokens": {
+                "input": 2127,
+                "output": 2633,
+                "total": 4760
+              },
+              "cost": 0.000714,
+              "duration_seconds": 29.905675082991365,
+              "files": [
+                "modelos.py",
+                "validacion.py",
+                "almacen.py",
+                "filtros.py",
+                "informe.py",
+                "exportador.py",
+                "servicio.py",
+                "cli.py"
+              ],
+              "reason": "el modo de un solo agente no tiene un segundo agente a quien cambiar",
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
+                  "passed": false,
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ~~~~~~~~~^^\n  File \"/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/gestor/single_agent/r1/servicio.py\", line 31, in resumen\n    return resumen(self.almacen.listar())\n           ^^^^^^^\nNameError: name 'resumen' is not defined. Did you mean: 'self.resumen'?"
+                }
+              ],
+              "units": []
+            },
+            {
+              "passed": false,
+              "attempts": 2,
+              "retries": 1,
+              "tokens": {
+                "input": 2127,
+                "output": 2633,
+                "total": 4760
+              },
+              "cost": 0.000714,
+              "duration_seconds": 30.454875499999616,
+              "files": [
+                "modelos.py",
+                "validacion.py",
+                "almacen.py",
+                "filtros.py",
+                "informe.py",
+                "exportador.py",
+                "servicio.py",
+                "cli.py"
+              ],
+              "reason": "el modo de un solo agente no tiene un segundo agente a quien cambiar",
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
+                  "passed": false,
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ~~~~~~~~~^^\n  File \"/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/gestor/single_agent/r2/servicio.py\", line 32, in resumen\n    return resumen(self.almacen.listar())\n  File \"/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/gestor/single_agent/r2/informe.py\", line 5, in resumen\n    vencidas = len([t for t in tareas if t.estado == 'pendiente' and t.vencimiento < 'hoy'])\n                                                                     ^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'NoneType' and 'str'"
+                }
+              ],
+              "units": []
+            }
+          ]
+        },
+        "team_contract": {
+          "members": [
+            "ag-1",
+            "ag-2",
+            "ag-6"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "attempts": 11,
+              "retries": 3,
+              "tokens": {
+                "input": 6689,
+                "output": 1750,
+                "total": 8439
+              },
+              "cost": 0.001266,
+              "duration_seconds": 28.015689708001446,
+              "files": [
+                "modelos.py",
+                "validacion.py",
+                "almacen.py",
+                "filtros.py",
+                "informe.py",
+                "exportador.py",
+                "servicio.py",
+                "cli.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
+                  "passed": false,
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u2",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u3",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u4",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u5",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 3,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u6",
+                  "agent_id": "ag-6",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u7",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 2,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u8",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "passed": false,
+              "attempts": 7,
+              "retries": 2,
+              "tokens": {
+                "input": 4233,
+                "output": 965,
+                "total": 5198
+              },
+              "cost": 0.00078,
+              "duration_seconds": 15.694048374993145,
+              "files": [
+                "modelos.py",
+                "validacion.py",
+                "almacen.py",
+                "filtros.py",
+                "informe.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
+                  "passed": false,
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'servicio'"
+                }
+              ],
+              "units": [
+                {
+                  "unit_id": "u1",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u2",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u3",
+                  "agent_id": "ag-1",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u4",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u5",
+                  "agent_id": "ag-1",
+                  "status": "escalada",
+                  "attempts": 3,
+                  "reason": "la unidad agotó sus reintentos"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "single_agent": {
+          "runs": 2,
+          "runs_passed": 0,
+          "passed": false,
+          "attempts": 2.0,
+          "retries": 1.0,
+          "tokens": 4760.0,
+          "cost": 0.000714,
+          "duration_seconds": 30.18
+        },
+        "team_contract": {
+          "runs": 2,
+          "runs_passed": 0,
+          "passed": false,
+          "attempts": 9.0,
+          "retries": 2.5,
+          "tokens": 6818.5,
+          "cost": 0.001023,
+          "duration_seconds": 21.855
+        }
+      }
+    }
+  ],
+  "totals": {
+    "single_agent": {
+      "tasks": 7,
+      "tasks_passed": 6,
+      "runs": 14,
+      "runs_passed": 12,
+      "attempts": 1.214,
+      "retries": 0.214,
+      "tokens": 1203.643,
+      "cost": 0.000181,
+      "duration_seconds": 6.73
+    },
+    "team_contract": {
+      "tasks": 7,
+      "tasks_passed": 4,
+      "runs": 14,
+      "runs_passed": 8,
+      "attempts": 3.143,
+      "retries": 0.643,
+      "tokens": 1855.429,
+      "cost": 0.000278,
+      "duration_seconds": 6.238
+    }
+  },
+  "by_size": {
+    "pequena": {
+      "tasks": 6,
+      "task_ids": [
+        "suma",
+        "calculadora",
+        "iban",
+        "notas",
+        "login",
+        "csv"
+      ],
+      "units": [
+        1,
+        2,
+        3
+      ],
+      "verdict": {
+        "rule": "gana el modo que pasa los criterios en más tareas; si los dos pasan en las mismas, empatan",
+        "winner": "single_agent",
+        "tasks_passed": {
+          "single_agent": 6,
+          "team_contract": 4
+        },
+        "tasks_total": 6,
+        "sentence": "Gana el agente solo: pasa los criterios en 6 de 6 tareas, frente a 4 de 6 del equipo con contrato."
+      },
+      "modes": {
+        "single_agent": {
+          "tasks": 6,
+          "tasks_passed": 6,
+          "runs": 12,
+          "runs_passed": 12,
+          "attempts": 1.083,
+          "retries": 0.083,
+          "tokens": 610.917,
+          "cost": 9.2e-05,
+          "duration_seconds": 2.822
+        },
+        "team_contract": {
+          "tasks": 6,
+          "tasks_passed": 4,
+          "runs": 12,
+          "runs_passed": 8,
+          "attempts": 2.167,
+          "retries": 0.333,
+          "tokens": 1028.25,
+          "cost": 0.000154,
+          "duration_seconds": 3.635
+        }
+      }
+    },
+    "grande": {
+      "tasks": 1,
+      "task_ids": [
+        "gestor"
+      ],
+      "units": [
+        8
+      ],
+      "verdict": {
+        "rule": "gana el modo que pasa los criterios en más tareas; si los dos pasan en las mismas, empatan",
+        "winner": "tie",
+        "tasks_passed": {
+          "single_agent": 0,
+          "team_contract": 0
+        },
+        "tasks_total": 1,
+        "sentence": "Empatan: los dos modos pasan los criterios en 0 de 1 tareas."
+      },
+      "modes": {
+        "single_agent": {
+          "tasks": 1,
+          "tasks_passed": 0,
+          "runs": 2,
+          "runs_passed": 0,
+          "attempts": 2.0,
+          "retries": 1.0,
+          "tokens": 4760.0,
+          "cost": 0.000714,
+          "duration_seconds": 30.18
+        },
+        "team_contract": {
+          "tasks": 1,
+          "tasks_passed": 0,
+          "runs": 2,
+          "runs_passed": 0,
+          "attempts": 9.0,
+          "retries": 2.5,
+          "tokens": 6818.5,
+          "cost": 0.001023,
+          "duration_seconds": 21.855
+        }
+      }
+    }
+  },
+  "not_concluded": [
+    "La muestra es pequeña y la elegimos nosotros: seis tareas de juguete escritas por las mismas personas que creen en el producto. No son una muestra representativa de trabajo real y el sesgo de selección es inevitable. Un resultado favorable no demuestra que el producto sirva para trabajo de verdad; uno desfavorable sí es una señal en contra.",
+    "Un solo modelo y una sola temperatura: todo se mide con el modelo configurado (temperature: 0). Otro modelo (más grande, más pequeño o local) puede repartirse el trabajo de otra manera: el resultado no se extrapola.",
+    "Una sola ejecución por tarea por defecto: el modelo no es determinista ni a temperatura 0, así que con una repetición cada celda de la tabla es una anécdota, no una distribución. Las repeticiones existen para ampliarla y el informe dice cuántas se hicieron.",
+    "El experimento no mide la calidad del código, solo si pasa los criterios: un modo puede pasar con un código peor y otro fallar con un código mejor. La barra son los comandos de la tarea, no una revisión.",
+    "No aísla qué parte del modo de equipo gana: el modo de equipo es composición, reparto por unidades, propiedad de artefactos, interfaces, criterios por unidad y reparación por niveles, todo junto. Si gana, este experimento no dice que lo que gana sea el grafo de afinidad; aislarlo pide una ablación que no está en esta feature.",
+    "El coste del modo de equipo está subestimado: no incluye la llamada al modelo que redacta el contrato ni la del clasificador (la tarea llega ya clasificada en la fixture). En producción las dos existen y las paga el equipo.",
+    "El modo de un solo agente está medido en su mejor versión: recibe al mejor agente para el nivel hard, todos los ficheros de la tarea y la barra común como contexto de reparación. Si el equipo gana aun así, la victoria es creíble; si el equipo pierde, hay que mirar si es por el reparto o por el contexto que le falta.",
+    "El coste es una estimación, no una factura: son los tokens que reporta el proveedor (o su estimación conservadora) multiplicados por el precio del millón de tokens. Una llamada que falla no aporta uso y por tanto no suma gasto, ni en un modo ni en el otro.",
+    "No se mide el tiempo humano (escribir la tarea, validar el borrador del contrato, leer el informe) ni el tiempo de espera percibido: el tiempo es el de pared del modo, con el modelo respondiendo en serie.",
+    "El experimento mide también si el agente respeta la lista de ficheros, no solo si la composición ayuda: si el contexto deja la ruta ambigua, un modo puede fallar por escribir en una carpeta que no toca (p. ej. `src/`) en vez de por estar solo o por el reparto, y esa convención de rutas pasa a ser la variable que decide el resultado. En esta versión el contexto de LOS DOS modos dice explícitamente que los ficheros son exactamente las rutas declaradas, relativas a la raíz del workspace y sin carpetas añadidas, y que cualquier otra ruta se rechaza; aun así, mientras el agente pueda desviarse, la medida mezcla las dos cosas."
+  ]
+}

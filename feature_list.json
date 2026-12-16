@@ -1,0 +1,319 @@
+{
+  "project": "coetus",
+  "description": "Orquestador de equipos de agentes por afinidad de arquetipos.",
+  "version": "0.1.0",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "require_approved_spec_to_implement": true,
+    "valid_status": [
+      "pending",
+      "spec_ready",
+      "in_progress",
+      "done",
+      "blocked"
+    ],
+    "sdd_required_when": "feature has \"sdd\": true"
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "arranque",
+      "title": "Arranque: de una frase a un equipo compuesto",
+      "description": "El usuario escribe una tarea en una frase. El clasificador (puerto TaskClassifier) la convierte en una o más tareas con perfil requerido (hard/medium/soft) y criticidad. El catálogo de agentes guarda sus perfiles. El compositor elige el equipo por afinidad con descuento (greedy) y explica el porqué con los números del score. Todo es programático salvo el clasificador.",
+      "category": "core",
+      "enabled": true,
+      "sdd": true,
+      "status": "done",
+      "acceptance": [
+        "POST /api/v1/tasks con {\"text\": \"...\"} devuelve 201 con una o más tareas, cada una con perfil {hard, medium, soft} y criticidad (must|should|could)",
+        "El perfil lo produce el puerto TaskClassifier; en los tests se usa un fake, sin red",
+        "Si la confianza del clasificador baja del umbral, la tarea se marca para revisión y NO bloquea el alta",
+        "GET /api/v1/tasks lista las tareas y GET /api/v1/tasks/{id} devuelve una",
+        "POST /api/v1/teams/compose con {\"task_id\": ...} devuelve el equipo, su puntuación y la explicación del porqué",
+        "La afinidad se calcula con funciones puras de dominio (sin BD y sin red)",
+        "La cobertura puntúa 1.0 con el arquetipo exacto y menos con uno relacionado (afinidad con descuento)",
+        "La puntuación del equipo combina cobertura de los tres niveles y convivencia por pares",
+        "Un agente no se asigna dos veces a la misma tarea (exclusiva)",
+        "GET /api/v1/agents lista el catálogo de agentes con su perfil"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "clasificador-portable",
+      "title": "Clasificador portable: response_format configurable",
+      "description": "El adaptador LlmTaskClassifier manda response_format {\"type\": \"json_object\"} (formato OpenAI) y LM Studio lo rechaza con 400 ('response_format.type' must be 'json_schema' or 'text'). Hacer el formato configurable por entorno, con json_schema por defecto y el esquema de tareas incluido, sin romper el contrato del puerto TaskClassifier.",
+      "category": "core",
+      "enabled": true,
+      "sdd": true,
+      "status": "done",
+      "acceptance": [
+        "LLM_RESPONSE_FORMAT acepta json_schema | json_object | text | none; cualquier otro valor falla de forma clara al construir el adaptador",
+        "Por defecto json_schema, y el payload incluye el esquema de tareas (titulo, perfil hard/medium/soft, criticidad, confianza)",
+        "Con json_schema el payload no lleva el formato json_object, y viceversa",
+        "Con text y none el payload no lleva response_format",
+        "El parseo acepta JSON con o sin vallas markdown en los cuatro modos",
+        "Un 400 del servidor se traduce en ClassifierUnavailableError (502), nunca en un perfil inventado",
+        "Los tests cubren los cuatro modos con httpx.MockTransport, sin red",
+        "Con LLM_API_KEY vacía no se envía la cabecera Authorization (LM Studio sin clave); con valor se envía Authorization: Bearer <LLM_API_KEY>",
+        "El resto del sistema (composición, afinidad, explicación, endpoints) no cambia"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "afinidad",
+      "title": "Afinidad: grafo de eklegein y cobertura sin doble conteo",
+      "description": "Dos correcciones en la puntuacion del equipo. (1) El grafo de relaciones implementado (ARCHETYPE_PAIRS, 13 pares) no es el de eklegein (8 pares) aunque design.md de la feature 1 decia 'segun el grafo de eklegein'. (2) La cobertura por nivel hace max sobre todos los miembros elegidos, asi que un mismo agente puede contar en dos niveles: el titular puede decir 'soft 1.00' mientras el miembro asignado a soft aporta 0.25.",
+      "category": "core",
+      "enabled": true,
+      "sdd": true,
+      "status": "done",
+      "acceptance": [
+        "ARCHETYPE_RELATIONS contiene exactamente los 8 pares de eklegein, en ambos sentidos",
+        "has_affinity usa el grafo restaurado y sigue siendo simetrico y sin autorrelacion",
+        "La cobertura de cada nivel es la del miembro asignado a ese nivel (el slot), no el maximo de todo el equipo",
+        "La puntuacion del titular y las lineas de la explicacion cuadran con la cobertura de cada miembro",
+        "Un miembro que cubre dos niveles no infla la cobertura del nivel que no le fue asignado",
+        "Las funciones de afinidad y composicion siguen siendo puras (sin IO) y los tests de dominio siguen verdes",
+        "El contrato HTTP no cambia"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "contrato",
+      "title": "Contrato: unidades, artefactos y propiedad",
+      "description": "El orquestador reparte el trabajo en unidades y crea un contrato: cada unidad tiene un agente, unos artefactos que solo el toca, sus dependencias y un criterio ejecutable. El registro aplica la propiedad (libre -> reservado -> entregado) y rechaza escribir fuera de tus artefactos. Un solo escritor (el orquestador) y muchos lectores. Sin LLM: todo programatico.",
+      "category": "core",
+      "enabled": true,
+      "sdd": true,
+      "status": "done",
+      "acceptance": [
+        "POST /api/v1/contracts crea un contrato para una tarea a partir de su equipo, con unidades, artefactos, dependencias y criterios",
+        "Cada artefacto tiene un dueno y solo uno: reservarlo cuando ya esta reservado por otro falla",
+        "Escribir en un artefacto que no es tuyo se rechaza (la propiedad se aplica, no se pide)",
+        "El contrato lo edita solo el orquestador; los agentes solo lo leen",
+        "El handoff es un cambio de estado y una linea en el contrato, no un mensaje entre agentes",
+        "GET /api/v1/contracts/{id} y GET /api/v1/contracts/{id}/units devuelven el contrato y sus unidades",
+        "Las interfaces se declaran en el contrato; ninguna llamada a modelo participa",
+        "El contrato HTTP existente no cambia"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ejecucion",
+      "title": "Ejecucion: los agentes escriben el codigo y se verifica el criterio",
+      "description": "El runner recorre las unidades del contrato en orden de dependencias. Por cada unidad: reserva sus artefactos, pide al agente (una llamada al modelo) el contenido de SUS ficheros, los escribe en el workspace, ejecuta el criterio como comando y entrega la unidad. El criterio es un comando ejecutable: no hay opinion de un agente. La ejecucion corre como tarea de fondo y se puede consultar.",
+      "category": "core",
+      "enabled": true,
+      "sdd": true,
+      "status": "done",
+      "acceptance": [
+        "POST /api/v1/executions lanza la ejecucion de un contrato sobre un workspace y devuelve 202 con su id",
+        "GET /api/v1/executions/{id} devuelve el estado y el resultado de cada unidad",
+        "Cada unidad se ejecuta despues de sus dependencias",
+        "El agente recibe su unidad, sus artefactos y las interfaces, y NO el resto del contrato ni lo que hacen los demas",
+        "El agente solo puede escribir sus propios artefactos: escribir fuera se rechaza",
+        "El criterio se ejecuta como comando en el workspace y su resultado decide si la unidad se entrega o falla",
+        "Una unidad cuyo criterio falla NO se entrega y queda registrada con su motivo y su log",
+        "El puerto AgentRunner y el puerto CriterionVerifier tienen implementaciones sustituibles; en los tests se usan fakes, sin red y sin procesos",
+        "La ejecucion no crea, modifica ni borra unidades ni interfaces del contrato",
+        "El contrato HTTP existente no cambia"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "rectificacion",
+      "title": "Rectificacion: reparar por unidad, con presupuesto y escalada",
+      "description": "Cuando el criterio de una unidad falla, el sistema intenta repararla por niveles: N1 reintento con el error real en el contexto, N2 cambio de agente (el siguiente mejor candidato del score), N3 recomponer esa unidad. Con presupuesto (2 reintentos por unidad) y escalada al humano cuando se agota. Se repara por unidad, nunca por proyecto: no se tira el trabajo bueno.",
+      "category": "core",
+      "enabled": true,
+      "sdd": true,
+      "status": "done",
+      "acceptance": [
+        "Una unidad cuyo criterio falla se reintenta con el log del criterio en el contexto (N1)",
+        "Si N1 no arregla, se cambia de agente al siguiente mejor candidato del score (N2)",
+        "Si nadie cubre el nivel, se recompone esa unidad (N3)",
+        "El presupuesto es de 2 reintentos por unidad; al agotarse la unidad queda escalada y la ejecucion para y avisa con el estado y el motivo",
+        "Se repara por unidad: las unidades ya entregadas no se vuelven a tocar",
+        "Un fallo de interfaz no se reintenta: escala al humano directamente",
+        "El resultado de la unidad registra los intentos realizados y el motivo de cada uno",
+        "El contrato HTTP existente no cambia"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ajustes-ejecucion-real",
+      "title": "Ajustes de la ejecucion real: interfaces con artefacto, errores legibles y artefactos colgados",
+      "description": "Tres correcciones salidas de ejecutar la aplicacion de verdad. (1) Las interfaces del contrato se declaran con ids de unidad, asi que el agente no sabe de que fichero importar y adivina mal (escribio 'from u1 import sumar'). (2) Un timeout de httpx produce un error con mensaje vacio, que hace imposible diagnosticar. (3) Cuando una ejecucion falla o escala, sus artefactos quedan reservado para siempre y ninguna ejecucion posterior puede tomarlos.",
+      "category": "core",
+      "enabled": true,
+      "sdd": true,
+      "status": "done",
+      "acceptance": [
+        "La interfaz del contrato declara en que artefacto vive la firma, y se valida que ese artefacto sea de la unidad que la produce",
+        "El contexto del agente (y el cuerpo de la peticion al modelo) incluye, por cada interfaz que consume, el artefacto donde esta definida",
+        "El contexto sigue sin llevar el titulo, el criterio ni el agente de las otras unidades",
+        "Un fallo del agente o del clasificador lleva siempre un motivo no vacio, incluido el tipo de excepcion cuando el mensaje viene vacio",
+        "Cuando una ejecucion termina con unidades fallidas o escaladas, sus artefactos reservados vuelven a libre y queda registrado",
+        "Una ejecucion posterior puede tomar esos artefactos sin cirugia manual",
+        "El contrato HTTP existente no cambia (el campo nuevo de la interfaz es opcional)"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "parseo-json-tolerante",
+      "title": "Parseo tolerante: quedarse con el primer JSON valido",
+      "description": "Bugfix. El modelo (gemma-4-e4b) cierra de mas cuando el contenido es largo: emite un JSON completo y despues corchetes y llaves de sobra. json.loads falla con 'Extra data' y la unidad se pierde. Los dos adaptadores que parsean JSON (LlmAgentRunner y LlmTaskClassifier) deben quedarse con el primer valor JSON valido e ignorar lo que venga detras.",
+      "category": "core",
+      "enabled": true,
+      "sdd": false,
+      "status": "done",
+      "acceptance": [
+        "Un JSON con corchetes o llaves de mas al final se parsea quedandose con el primer valor",
+        "Un JSON con texto de mas detras tambien se parsea",
+        "Un JSON invalido de verdad sigue dando error (no se inventa nada)",
+        "Vale para los dos adaptadores: el del agente y el del clasificador",
+        "Los tests fijan el payload real medido (la cola con ]} de mas)"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "contrato-asistido",
+      "sdd": true,
+      "title": "Contrato asistido: el modelo propone el plan y el humano lo valida",
+      "description": "Hoy el contrato (unidades, artefactos, dependencias y criterios) lo escribe una persona: por eso una tarea se queda parada. El modelo debe proponer un borrador de contrato a partir de la tarea y su equipo, y el humano validarlo o corregirlo antes de crearlo. Es el paso que hace la app usable sin un experto escribiendo planes.",
+      "acceptance": [
+        "POST /api/v1/contracts/draft devuelve un borrador de contrato (unidades con titulo, artefactos, dependencias y criterio; e interfaces) sin persistirlo",
+        "El borrador respeta las reglas del dominio: un artefacto por unidad, agentes del equipo de la tarea, criterios no vacios y dependencias sin ciclos",
+        "El borrador se genera con UNA llamada al modelo, detras de un puerto ContractDrafter con su adaptador",
+        "El borrador es editable: el humano puede cambiar cualquier campo y crear el contrato con POST /api/v1/contracts",
+        "Un borrador que no cumple las reglas se devuelve marcado con sus problemas, no como un error opaco",
+        "El contrato HTTP existente no cambia"
+      ],
+      "status": "done"
+    },
+    {
+      "id": 10,
+      "name": "presupuesto",
+      "sdd": true,
+      "title": "Presupuesto: techo de tokens y coste por ejecucion, con traza",
+      "description": "Con OpenRouter cada ejecucion cuesta dinero y hoy no hay limite ni traza. La ejecucion debe acumular los tokens que consumen el clasificador y los agentes, parar cuando se agote un techo configurable, y devolver el gasto en la respuesta.",
+      "acceptance": [
+        "La respuesta de GET /api/v1/executions/{id} incluye los tokens consumidos y el coste estimado de la ejecucion",
+        "EXECUTION_MAX_TOKENS limita el gasto total de una ejecucion; al agotarse, la unidad en curso queda escalada con el motivo del presupuesto agotado",
+        "El gasto se acumula por intento (el original y los reintentos) y queda registrado",
+        "Los adaptadores devuelven el uso (tokens) que reporta el proveedor; si no lo reporta, se cuenta una estimacion conservadora",
+        "Una ejecucion que termina dentro del presupuesto no se ve afectada",
+        "El contrato HTTP existente no cambia salvo los campos nuevos de la respuesta"
+      ],
+      "status": "done"
+    },
+    {
+      "id": 11,
+      "name": "criterio-seguro",
+      "sdd": true,
+      "title": "Criterio seguro: lista blanca de comandos y limites",
+      "description": "El criterio se ejecuta como comando en la maquina del usuario, sin ninguna proteccion: un modelo que genere algo malicioso se ejecuta tal cual. Antes de lanzar el comando hay que validarlo contra una lista blanca configurable de interpretes, con limite de tiempo y de tamano de salida.",
+      "acceptance": [
+        "El criterio se valida contra una lista blanca configurable (python, python3, pytest, node, npm test, make...) antes de lanzarlo",
+        "Un criterio que no empieza por un interprete permitido NO se ejecuta: la unidad falla con un motivo claro",
+        "El comando corre con limite de tiempo (ya existe) y con limite de tamano de salida registrada",
+        "La validacion es una funcion pura de dominio, con sus tests",
+        "Los criterios de los contratos existentes (python -c ...) siguen funcionando",
+        "El contrato HTTP existente no cambia"
+      ],
+      "status": "done"
+    },
+    {
+      "id": 12,
+      "name": "auth-api",
+      "sdd": true,
+      "title": "Auth de la API: clave para los endpoints que mutan",
+      "description": "La API no tiene autenticacion: cualquiera que llegue al puerto puede crear contratos y lanzar ejecuciones que escriben en disco y gastan dinero. Los endpoints que mutan deben exigir una clave de API configurable; las lecturas pueden quedar abiertas para el uso local.",
+      "acceptance": [
+        "Con API_KEY configurada, los endpoints que mutan (POST) exigen la cabecera X-API-Key y devuelven 401 sin ella o con una incorrecta",
+        "Las lecturas (GET) siguen abiertas",
+        "Sin API_KEY configurada (uso local) la API funciona como hoy",
+        "La comprobacion vive en la capa de presentacion, no en el dominio",
+        "Hay tests de los tres casos y el contrato HTTP existente no cambia"
+      ],
+      "status": "done"
+    },
+    {
+      "id": 13,
+      "name": "modo-global",
+      "sdd": true,
+      "title": "Modo global: repartir todas las tareas pendientes a la vez",
+      "description": "Hoy la composicion es local (una tarea, un equipo). El diseno pedia tambien el modo global: repartir de golpe todas las tareas del backlog, en orden de criticidad, con reserva exclusiva de agentes y clonado solo cuando una tarea must no tenga a nadie libre.",
+      "acceptance": [
+        "POST /api/v1/teams/assign reparte todas las tareas sin equipo en una sola operacion",
+        "El orden del reparto es criticidad (must, should, could), despues dependencias y despues la tarea con menos candidatos",
+        "Por defecto un agente no se asigna a dos tareas (exclusiva)",
+        "Un agente solo se clona si la tarea es must y no queda ningun agente libre, y el resultado dice que se clono",
+        "El reparto global reutiliza la composicion local: no reimplementa afinidad ni cobertura",
+        "El contrato HTTP existente no cambia"
+      ],
+      "status": "spec_ready"
+    },
+    {
+      "id": 14,
+      "name": "clasificador-local",
+      "sdd": true,
+      "title": "Clasificador local: clasificar sin gastar tokens",
+      "description": "El clasificador llama al modelo por cada tarea. Con embeddings locales (LM Studio sirve text-embedding-nomic-embed-text-v1.5) se puede clasificar por similitud contra prototipos por arquetipo, gratis y sin red externa, dejando el modelo solo para los casos de confianza baja.",
+      "acceptance": [
+        "Un adaptador de clasificacion por embeddings locales, detras del mismo puerto TaskClassifier",
+        "Cada arquetipo tiene sus prototipos (frases ejemplo) y la clasificacion es la similitud coseno mas alta",
+        "Si la confianza baja del umbral, se cae al clasificador del modelo (o se marca para revision)",
+        "LLM_CLASSIFIER_MODE elige entre modelo, local o auto, sin tocar el dominio",
+        "Los tests no salen a la red: el adaptador de embeddings se prueba con un doble",
+        "El contrato HTTP existente no cambia"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 15,
+      "name": "ab-composicion",
+      "sdd": true,
+      "title": "A/B de composicion: medir si el equipo gana a un solo agente",
+      "description": "La prueba que justifica el producto y que nunca se hizo: la misma tarea, dos formas de hacerla (un solo agente sin contrato, contra un equipo con contrato y criterios), y medir retrabajo y coste. Sin esto, componer por encaje es una opinion.",
+      "acceptance": [
+        "Un comando que ejecuta la misma tarea en los dos modos y deja los resultados medidos",
+        "Las metricas son el numero de intentos por unidad, los tokens y el tiempo",
+        "El informe compara los dos modos y dice si el equipo gana, empata o pierde",
+        "El experimento es reproducible con el mismo modelo y el mismo contrato",
+        "El informe queda en progress/ y no se inventan conclusiones: si no hay diferencia, se dice"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": 16,
+      "name": "tablero",
+      "sdd": true,
+      "title": "Tablero: ver las ejecuciones y las unidades en vivo",
+      "description": "La pantalla 2 del diseno: una pagina servida por la propia API que muestra las ejecuciones, sus unidades, sus estados, sus intentos y el gasto, con auto-refresco. Sin frontend aparte: HTML servido por FastAPI.",
+      "acceptance": [
+        "GET /tablero sirve una pagina HTML con las ejecuciones y sus unidades",
+        "Muestra por unidad: estado, motivo, intentos y el log del criterio",
+        "Se auto-refresca sin recargar a mano",
+        "No necesita build ni dependencias de frontend",
+        "No cambia el contrato HTTP existente de la API"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 17,
+      "name": "deuda-menor",
+      "sdd": false,
+      "title": "Deuda menor: test de capas, InfrastructureException y ayudantes duplicados",
+      "description": "Tres restos conocidos: falta el test de layout que comprueba que application/ no importa infrastructure/; docs/conventions.md nombra InfrastructureException y esa clase no existe; y los ayudantes _error_message y _first_json_value estan duplicados en dos adaptadores.",
+      "acceptance": [
+        "Un test de layout comprueba que ninguna capa application/ importa infrastructure/",
+        "InfrastructureException existe en el shared kernel y se usa donde corresponde, o desaparece de conventions.md (decision documentada)",
+        "Los dos ayudantes duplicados se unifican en el shared kernel o se justifica por que se quedan duplicados",
+        "La suite sigue verde"
+      ],
+      "status": "done"
+    }
+  ]
+}

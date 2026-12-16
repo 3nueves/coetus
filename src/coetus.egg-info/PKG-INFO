@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: coetus
+Version: 0.1.0
+Summary: Orquestador de equipos de agentes por afinidad de arquetipos.
+Requires-Python: >=3.13

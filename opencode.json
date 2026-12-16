@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "reference": {
+    "ikctl": {
+      "path": "/Users/davidmoyalopez/git/github/3ozone/ikctl"
+    }
+  },
+  "instructions": ["AGENTS.md"],
+  "permission": {
+    "external_directory": {
+      "/Users/davidmoyalopez/git/github/3ozone/ikctl/**": "allow"
+    }
+  }
+}

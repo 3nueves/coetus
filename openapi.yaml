@@ -1,0 +1,1421 @@
+openapi: 3.1.0
+info:
+  title: Coetus
+  version: 0.1.0
+paths:
+  /api/v1/agents:
+    post:
+      tags:
+      - agents
+      summary: Register Agent
+      description: Registra un agente con su perfil de arquetipos.
+      operationId: register_agent_api_v1_agents_post
+      parameters:
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterAgentRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - agents
+      summary: List Agents
+      description: Devuelve el catálogo de agentes con el perfil de cada uno.
+      operationId: list_agents_api_v1_agents_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+          title: Page
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 20
+          title: Per Page
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/tasks:
+    post:
+      tags:
+      - tasks
+      summary: Create Task
+      description: Clasifica la frase y crea una o más tareas.
+      operationId: create_task_api_v1_tasks_post
+      parameters:
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTaskRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - tasks
+      summary: List Tasks
+      description: Lista las tareas más recientes primero.
+      operationId: list_tasks_api_v1_tasks_get
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+          title: Page
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 20
+          title: Per Page
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/tasks/{task_id}:
+    get:
+      tags:
+      - tasks
+      summary: Get Task
+      description: Devuelve una tarea por su identificador.
+      operationId: get_task_api_v1_tasks__task_id__get
+      parameters:
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Task Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/teams/compose:
+    post:
+      tags:
+      - teams
+      summary: Compose Team
+      description: Compone el equipo de la tarea y explica el porqué.
+      operationId: compose_team_api_v1_teams_compose_post
+      parameters:
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComposeTeamRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/contracts:
+    post:
+      tags:
+      - contracts
+      summary: Create Contract
+      description: Crea el contrato de la tarea con sus unidades e interfaces.
+      operationId: create_contract_api_v1_contracts_post
+      parameters:
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateContractRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/contracts/draft:
+    post:
+      tags:
+      - contracts
+      summary: Draft Contract
+      description: Propone el borrador del contrato de la tarea; no lo persiste.
+      operationId: draft_contract_api_v1_contracts_draft_post
+      parameters:
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DraftContractRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractDraftResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/contracts/{contract_id}:
+    get:
+      tags:
+      - contracts
+      summary: Get Contract
+      description: Devuelve el contrato entero.
+      operationId: get_contract_api_v1_contracts__contract_id__get
+      parameters:
+      - name: contract_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Contract Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/contracts/{contract_id}/units:
+    get:
+      tags:
+      - contracts
+      summary: List Units
+      description: Lista las unidades del contrato en orden de declaración.
+      operationId: list_units_api_v1_contracts__contract_id__units_get
+      parameters:
+      - name: contract_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Contract Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnitListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/contracts/{contract_id}/units/{unit_id}/artifacts:
+    post:
+      tags:
+      - contracts
+      summary: Reserve Artifact
+      description: Reserva un artefacto de la unidad.
+      operationId: reserve_artifact_api_v1_contracts__contract_id__units__unit_id__artifacts_post
+      parameters:
+      - name: contract_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Contract Id
+      - name: unit_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Unit Id
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReserveArtifactRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtifactResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/contracts/{contract_id}/units/{unit_id}/deliver:
+    post:
+      tags:
+      - contracts
+      summary: Deliver Unit
+      description: Entrega la unidad y registra la línea de handoff.
+      operationId: deliver_unit_api_v1_contracts__contract_id__units__unit_id__deliver_post
+      parameters:
+      - name: contract_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Contract Id
+      - name: unit_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Unit Id
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnitResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/executions:
+    post:
+      tags:
+      - executions
+      summary: Launch Execution
+      description: Crea la ejecución y encola su tarea de fondo.
+      operationId: launch_execution_api_v1_executions_post
+      parameters:
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LaunchExecutionRequest'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecutionResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/executions/{execution_id}:
+    get:
+      tags:
+      - executions
+      summary: Get Execution
+      description: Devuelve el estado de la ejecución y el resultado de cada unidad.
+      operationId: get_execution_api_v1_executions__execution_id__get
+      parameters:
+      - name: execution_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Execution Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecutionResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /healthz:
+    get:
+      tags:
+      - health
+      summary: Healthz
+      description: Health check para Docker y monitorización.
+      operationId: healthz_healthz_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Healthz Healthz Get
+  /:
+    get:
+      tags:
+      - health
+      summary: Root
+      description: Identifica el servicio.
+      operationId: root__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Root  Get
+components:
+  schemas:
+    AgentListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/AgentResponse'
+          type: array
+          title: Items
+        total:
+          type: integer
+          title: Total
+        page:
+          type: integer
+          title: Page
+        per_page:
+          type: integer
+          title: Per Page
+      type: object
+      required:
+      - items
+      - total
+      - page
+      - per_page
+      title: AgentListResponse
+      description: Página del catálogo de agentes.
+    AgentResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          type: string
+          title: Name
+        hard:
+          type: string
+          title: Hard
+        medium:
+          type: string
+          title: Medium
+        soft:
+          type: string
+          title: Soft
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - name
+      - hard
+      - medium
+      - soft
+      - created_at
+      title: AgentResponse
+      description: Agente del catálogo con su perfil.
+    ArtifactResponse:
+      properties:
+        path:
+          type: string
+          title: Path
+        unit_id:
+          type: string
+          title: Unit Id
+        status:
+          type: string
+          title: Status
+      type: object
+      required:
+      - path
+      - unit_id
+      - status
+      title: ArtifactResponse
+      description: Artefacto del contrato con su dueño y su estado.
+    CandidateScoreResponse:
+      properties:
+        agent_id:
+          type: string
+          title: Agent Id
+        agent_name:
+          type: string
+          title: Agent Name
+        level:
+          type: string
+          title: Level
+        agent_level:
+          type: string
+          title: Agent Level
+        score:
+          type: number
+          title: Score
+        selected:
+          type: boolean
+          title: Selected
+      type: object
+      required:
+      - agent_id
+      - agent_name
+      - level
+      - agent_level
+      - score
+      - selected
+      title: CandidateScoreResponse
+      description: Puntuación de un candidato evaluado por el greedy.
+    ComposeTeamRequest:
+      properties:
+        task_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Task Id
+          examples:
+          - 7d444840-9dc0-11d1-b245-5ffdce74fad2
+      type: object
+      required:
+      - task_id
+      title: ComposeTeamRequest
+      description: Tarea para la que se compone el equipo.
+    ContractDraftResponse:
+      properties:
+        task_id:
+          type: string
+          title: Task Id
+        team_id:
+          type: string
+          title: Team Id
+        member_ids:
+          items:
+            type: string
+          type: array
+          title: Member Ids
+        units:
+          items:
+            $ref: '#/components/schemas/DraftUnitResponse'
+          type: array
+          title: Units
+        interfaces:
+          items:
+            $ref: '#/components/schemas/InterfaceResponse'
+          type: array
+          title: Interfaces
+        valid:
+          type: boolean
+          title: Valid
+        problems:
+          items:
+            $ref: '#/components/schemas/ProblemResponse'
+          type: array
+          title: Problems
+      type: object
+      required:
+      - task_id
+      - team_id
+      - member_ids
+      - units
+      - interfaces
+      - valid
+      - problems
+      title: ContractDraftResponse
+      description: 'Borrador de contrato: la tarea, el equipo, el plan, si es válido
+        y sus problemas.'
+    ContractResponse:
+      properties:
+        contract_id:
+          type: string
+          title: Contract Id
+        task_id:
+          type: string
+          title: Task Id
+        team_id:
+          type: string
+          title: Team Id
+        member_ids:
+          items:
+            type: string
+          type: array
+          title: Member Ids
+        units:
+          items:
+            $ref: '#/components/schemas/UnitResponse'
+          type: array
+          title: Units
+        interfaces:
+          items:
+            $ref: '#/components/schemas/InterfaceResponse'
+          type: array
+          title: Interfaces
+        handoff:
+          items:
+            type: string
+          type: array
+          title: Handoff
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - contract_id
+      - task_id
+      - team_id
+      - member_ids
+      - units
+      - interfaces
+      - handoff
+      - created_at
+      title: ContractResponse
+      description: 'Contrato completo: tarea, equipo, unidades, interfaces y handoff.'
+    CreateContractRequest:
+      properties:
+        task_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Task Id
+        units:
+          items:
+            $ref: '#/components/schemas/UnitRequest'
+          type: array
+          minItems: 1
+          title: Units
+        interfaces:
+          items:
+            $ref: '#/components/schemas/InterfaceRequest'
+          type: array
+          title: Interfaces
+      type: object
+      required:
+      - task_id
+      - units
+      title: CreateContractRequest
+      description: Cuerpo de creación del contrato.
+    CreateTaskRequest:
+      properties:
+        text:
+          type: string
+          maxLength: 2000
+          minLength: 1
+          title: Text
+          examples:
+          - login con Google y recuperar contraseña
+      type: object
+      required:
+      - text
+      title: CreateTaskRequest
+      description: Frase que el clasificador convierte en una o más tareas.
+    DraftContractRequest:
+      properties:
+        task_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Task Id
+        hints:
+          type: string
+          maxLength: 2000
+          title: Hints
+          default: ''
+      type: object
+      required:
+      - task_id
+      title: DraftContractRequest
+      description: 'Cuerpo de la petición del borrador: la tarea y, si el humano quiere,
+        sus pistas.'
+    DraftUnitResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        title:
+          type: string
+          title: Title
+        agent_id:
+          type: string
+          title: Agent Id
+        artifacts:
+          items:
+            type: string
+          type: array
+          title: Artifacts
+        depends_on:
+          items:
+            type: string
+          type: array
+          title: Depends On
+        criterion:
+          type: string
+          title: Criterion
+      type: object
+      required:
+      - id
+      - title
+      - agent_id
+      - artifacts
+      - depends_on
+      - criterion
+      title: DraftUnitResponse
+      description: Unidad del borrador, con la misma forma que el cuerpo de POST /api/v1/contracts.
+    ExecutionResponse:
+      properties:
+        execution_id:
+          type: string
+          title: Execution Id
+        contract_id:
+          type: string
+          title: Contract Id
+        workspace:
+          type: string
+          title: Workspace
+        status:
+          type: string
+          title: Status
+        unit_ids:
+          items:
+            type: string
+          type: array
+          title: Unit Ids
+        units:
+          items:
+            $ref: '#/components/schemas/UnitOutcomeResponse'
+          type: array
+          title: Units
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        finished_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Finished At
+        tokens:
+          $ref: '#/components/schemas/TokenUsageResponse'
+        estimated_cost:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Estimated Cost
+      type: object
+      required:
+      - execution_id
+      - contract_id
+      - workspace
+      - status
+      - unit_ids
+      - units
+      - created_at
+      - finished_at
+      - tokens
+      - estimated_cost
+      title: ExecutionResponse
+      description: 'Ejecución completa: su estado, su plan y el resultado de cada
+        unidad.'
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    InterfaceRequest:
+      properties:
+        signature:
+          type: string
+          maxLength: 255
+          minLength: 1
+          title: Signature
+        produces:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Produces
+        consumes:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Consumes
+        artifact:
+          anyOf:
+          - type: string
+            maxLength: 512
+          - type: 'null'
+          title: Artifact
+      type: object
+      required:
+      - signature
+      - produces
+      - consumes
+      title: InterfaceRequest
+      description: Interfaz declarada en el contrato.
+    InterfaceResponse:
+      properties:
+        signature:
+          type: string
+          title: Signature
+        produces:
+          type: string
+          title: Produces
+        consumes:
+          type: string
+          title: Consumes
+        artifact:
+          type: string
+          title: Artifact
+      type: object
+      required:
+      - signature
+      - produces
+      - consumes
+      - artifact
+      title: InterfaceResponse
+      description: Interfaz declarada en el contrato.
+    LaunchExecutionRequest:
+      properties:
+        contract_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Contract Id
+        workspace:
+          type: string
+          maxLength: 255
+          minLength: 1
+          title: Workspace
+          examples:
+          - demo-calculadora
+      type: object
+      required:
+      - contract_id
+      - workspace
+      title: LaunchExecutionRequest
+      description: Cuerpo de lanzamiento de una ejecución.
+    ProblemResponse:
+      properties:
+        rule:
+          type: string
+          title: Rule
+        unit_id:
+          type: string
+          title: Unit Id
+        artifact:
+          type: string
+          title: Artifact
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+      - rule
+      - unit_id
+      - artifact
+      - detail
+      title: ProblemResponse
+      description: 'Problema del borrador: la regla que incumple y dónde.'
+    RegisterAgentRequest:
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          minLength: 1
+          title: Name
+          examples:
+          - Astronauta de backend
+        hard:
+          type: string
+          title: Hard
+          examples:
+          - astronaut
+        medium:
+          type: string
+          title: Medium
+          examples:
+          - planner
+        soft:
+          type: string
+          title: Soft
+          examples:
+          - symbolist
+      type: object
+      required:
+      - name
+      - hard
+      - medium
+      - soft
+      title: RegisterAgentRequest
+      description: Perfil del agente que se da de alta en el catálogo.
+    ReserveArtifactRequest:
+      properties:
+        path:
+          type: string
+          maxLength: 512
+          minLength: 1
+          title: Path
+      type: object
+      required:
+      - path
+      title: ReserveArtifactRequest
+      description: Cuerpo de reserva de un artefacto.
+    TaskListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/TaskResponse'
+          type: array
+          title: Items
+        total:
+          type: integer
+          title: Total
+        page:
+          type: integer
+          title: Page
+        per_page:
+          type: integer
+          title: Per Page
+      type: object
+      required:
+      - items
+      - total
+      - page
+      - per_page
+      title: TaskListResponse
+      description: Página de tareas.
+    TaskResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        text:
+          type: string
+          title: Text
+        title:
+          type: string
+          title: Title
+        hard:
+          type: string
+          title: Hard
+        medium:
+          type: string
+          title: Medium
+        soft:
+          type: string
+          title: Soft
+        criticity:
+          type: string
+          title: Criticity
+        status:
+          type: string
+          title: Status
+        needs_review:
+          type: boolean
+          title: Needs Review
+        confidence:
+          type: number
+          title: Confidence
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - text
+      - title
+      - hard
+      - medium
+      - soft
+      - criticity
+      - status
+      - needs_review
+      - confidence
+      - created_at
+      title: TaskResponse
+      description: Tarea clasificada con su perfil requerido y su criticidad.
+    TeamExplanationResponse:
+      properties:
+        headline:
+          type: string
+          title: Headline
+        lines:
+          items:
+            type: string
+          type: array
+          title: Lines
+      type: object
+      required:
+      - headline
+      - lines
+      title: TeamExplanationResponse
+      description: Explicación del equipo construida por plantilla.
+    TeamMemberResponse:
+      properties:
+        agent_id:
+          type: string
+          title: Agent Id
+        agent_name:
+          type: string
+          title: Agent Name
+        level:
+          type: string
+          title: Level
+        coverage:
+          type: number
+          title: Coverage
+        hard:
+          type: string
+          title: Hard
+        medium:
+          type: string
+          title: Medium
+        soft:
+          type: string
+          title: Soft
+      type: object
+      required:
+      - agent_id
+      - agent_name
+      - level
+      - coverage
+      - hard
+      - medium
+      - soft
+      title: TeamMemberResponse
+      description: Miembro elegido del equipo y la cobertura que aporta.
+    TeamResponse:
+      properties:
+        team_id:
+          type: string
+          title: Team Id
+        task_id:
+          type: string
+          title: Task Id
+        members:
+          items:
+            $ref: '#/components/schemas/TeamMemberResponse'
+          type: array
+          title: Members
+        score:
+          $ref: '#/components/schemas/TeamScoreResponse'
+        candidates:
+          items:
+            $ref: '#/components/schemas/CandidateScoreResponse'
+          type: array
+          title: Candidates
+        explanation:
+          $ref: '#/components/schemas/TeamExplanationResponse'
+      type: object
+      required:
+      - team_id
+      - task_id
+      - members
+      - score
+      - candidates
+      - explanation
+      title: TeamResponse
+      description: Equipo compuesto, su puntuación y el porqué.
+    TeamScoreResponse:
+      properties:
+        coverage_hard:
+          type: number
+          title: Coverage Hard
+        coverage_medium:
+          type: number
+          title: Coverage Medium
+        coverage_soft:
+          type: number
+          title: Coverage Soft
+        coverage:
+          type: number
+          title: Coverage
+        conviviality:
+          type: number
+          title: Conviviality
+        total:
+          type: number
+          title: Total
+      type: object
+      required:
+      - coverage_hard
+      - coverage_medium
+      - coverage_soft
+      - coverage
+      - conviviality
+      - total
+      title: TeamScoreResponse
+      description: Números del score del equipo.
+    TokenUsageResponse:
+      properties:
+        input_tokens:
+          type: integer
+          title: Input Tokens
+        output_tokens:
+          type: integer
+          title: Output Tokens
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - input_tokens
+      - output_tokens
+      - total
+      title: TokenUsageResponse
+      description: Uso de tokens de un intento, de una unidad o de una ejecución.
+    UnitAttemptResponse:
+      properties:
+        level:
+          type: string
+          title: Level
+        agent_id:
+          type: string
+          title: Agent Id
+        passed:
+          type: boolean
+          title: Passed
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+        criterion_log:
+          type: string
+          title: Criterion Log
+        usage:
+          $ref: '#/components/schemas/TokenUsageResponse'
+      type: object
+      required:
+      - level
+      - agent_id
+      - passed
+      - reason
+      - criterion_log
+      - usage
+      title: UnitAttemptResponse
+      description: 'Intento de ejecutar una unidad: su nivel, su agente y por qué
+        falló.'
+    UnitListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/UnitResponse'
+          type: array
+          title: Items
+        total:
+          type: integer
+          title: Total
+        page:
+          type: integer
+          title: Page
+        per_page:
+          type: integer
+          title: Per Page
+      type: object
+      required:
+      - items
+      - total
+      - page
+      - per_page
+      title: UnitListResponse
+      description: Contenedor paginado de unidades.
+    UnitOutcomeResponse:
+      properties:
+        unit_id:
+          type: string
+          title: Unit Id
+        status:
+          type: string
+          title: Status
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+        criterion_log:
+          type: string
+          title: Criterion Log
+        attempts:
+          items:
+            $ref: '#/components/schemas/UnitAttemptResponse'
+          type: array
+          title: Attempts
+        tokens:
+          $ref: '#/components/schemas/TokenUsageResponse'
+        estimated_cost:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Estimated Cost
+      type: object
+      required:
+      - unit_id
+      - status
+      - reason
+      - criterion_log
+      - tokens
+      - estimated_cost
+      title: UnitOutcomeResponse
+      description: 'Resultado de una unidad del plan: su estado, su motivo, su log
+        y sus intentos.'
+    UnitRequest:
+      properties:
+        id:
+          type: string
+          maxLength: 64
+          minLength: 1
+          title: Id
+        title:
+          type: string
+          maxLength: 255
+          minLength: 1
+          title: Title
+        agent_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Agent Id
+        artifacts:
+          items:
+            type: string
+          type: array
+          minItems: 1
+          title: Artifacts
+        depends_on:
+          items:
+            type: string
+          type: array
+          title: Depends On
+        criterion:
+          type: string
+          minLength: 1
+          title: Criterion
+      type: object
+      required:
+      - id
+      - title
+      - agent_id
+      - artifacts
+      - criterion
+      title: UnitRequest
+      description: Unidad declarada en el contrato.
+    UnitResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        title:
+          type: string
+          title: Title
+        agent_id:
+          type: string
+          title: Agent Id
+        artifacts:
+          items:
+            $ref: '#/components/schemas/ArtifactResponse'
+          type: array
+          title: Artifacts
+        depends_on:
+          items:
+            type: string
+          type: array
+          title: Depends On
+        criterion:
+          type: string
+          title: Criterion
+        status:
+          type: string
+          title: Status
+      type: object
+      required:
+      - id
+      - title
+      - agent_id
+      - artifacts
+      - depends_on
+      - criterion
+      - status
+      title: UnitResponse
+      description: Unidad del contrato con sus artefactos, dependencias y criterio.
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

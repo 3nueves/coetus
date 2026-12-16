@@ -1,0 +1,39 @@
+# Tasks — Feature #3 `afinidad`
+
+> El `implementer` marca `[x]` cada task al completarla. El `reviewer` rechaza si queda
+> alguna `[ ]` sin justificación documentada.
+> Orden sugerido: dominio (T1–T4) → tests nuevos (T5–T13) → tests existentes que se
+> actualizan (T14–T17) → verificación (T18–T19).
+
+## Dominio — `teams` (puro, sin IO)
+
+- [x] T1 — En `src/coetus/teams/domain/value_objects/affinity_weights.py`, sustituir `ARCHETYPE_PAIRS` por los **8 pares de eklegein**: `("creative","planner")`, `("creative","astronaut")`, `("symbolist","revolutionary")`, `("symbolist","planner")`, `("astronaut","philosopher")`, `("revolutionary","dreambuilder")`, `("dreambuilder","futurist")`, `("philosopher","futurist")`. Dejar `_build_relations()` y `AFFINITY_WEIGHTS` **sin cambios**. Cubre: R1.
+- [x] T2 — En `src/coetus/teams/domain/services/affinity.py`, cambiar la firma a `team_score(required: RequiredProfile, assignment: dict[str, AgentProfile]) -> TeamScore`: cobertura de cada nivel = `level_coverage` del perfil asignado a ese nivel; nivel ausente = `NO_MATCH_SCORE`; `coverage` = media de los tres niveles; convivialidad sobre los perfiles asignados (misma fórmula y mismo `0.0` con menos de dos); `ValidationError` si la asignación está vacía o si incluye un nivel fuera de `LEVELS`. Cubre: R6, R7, R8, R9, R10, R11, R12, R13.
+- [x] T3 — En `src/coetus/teams/domain/services/composition.py`, sustituir la lista `chosen` por `chosen_by_level: dict[str, Agent]`, rellenarla con `chosen_by_level[level] = best` y puntuar con `team_score(required, {level: agent.profile for level, agent in chosen_by_level.items()})`; `member_ids` sale de `chosen_by_level.values()`. Mantener `break`/`continue`, el orden `LEVELS`, la firma y la pureza de `compose_team`. Cubre: R6, R16, R17, R18.
+- [x] T4 — Revisar `src/coetus/teams/application/dtos/team_result.py` y `team_explanation.py`: no deben necesitar cambios (los números del titular salen de `TeamScore` y las líneas de `CandidateScore`). Si hiciera falta algún ajuste, no cambiar campos ni tipos del DTO. Cubre: R14.
+
+## Tests nuevos
+
+- [x] T5 — Crear `tests/teams/test_domain/test_affinity_weights.py`: `ARCHETYPE_PAIRS` tiene exactamente 8 pares (sin duplicados) y `ARCHETYPE_RELATIONS` tiene las 8 claves con 2 vecinos cada una (16 aristas). Comparar con conjuntos de `frozenset`, no con listas ordenadas. Cubre: R1, R2.
+- [x] T6 — Ampliar `tests/teams/test_domain/test_affinity.py::TestHasAffinity`: los 8 pares dan `True` en los dos órdenes; `astronaut`–`planner` y `creative`–`dreambuilder` dan `False`; un arquetipo consigo mismo da `False`. Cubre: R2, R3, R4.
+- [x] T7 — En `tests/teams/test_domain/test_affinity.py::TestCoverage`: con `required = (astronaut, planner, symbolist)`, `level_coverage` del `constructor` `(revolutionary, symbolist, futurist)` en `soft` es `0.25` (peso `soft-hard 0.5` × `0.5`), y un arquetipo exacto en el mismo nivel sigue siendo `1.0`. Cubre: R5.
+- [x] T8 — Crear `tests/teams/test_domain/test_team_score_slots.py`: con `required = (astronaut, planner, symbolist)` y la asignación `{"hard": astronauta(astronaut, planner, symbolist), "medium": planificador(planner, dreambuilder, futurist), "soft": constructor(revolutionary, symbolist, futurist)}`, `team_score` da `coverage_hard == 1.0`, `coverage_medium == 0.75`, `coverage_soft == 0.25` y `coverage == pytest.approx(2/3)`. Cubre: R6, R7.
+- [x] T9 — Mismo fichero: el caso del doble conteo — `team_score(required, {"hard": astronauta})` da `coverage_hard == 1.0` y `coverage_soft == 0.0`, aunque el `soft` del astronauta **sea** el `symbolist` requerido; y `coverage == pytest.approx(1/3)`. Cubre: R7, R8.
+- [x] T10 — Mismo fichero: un nivel sin miembro vale `0.0` y `coverage` es la media de los tres; con un solo miembro la convivialidad es `0.0`; `team_score(required, {})` lanza `ValidationError`; `team_score(required, {"hard": p, "expert": p})` lanza `ValidationError`. Cubre: R8, R9, R10, R11, R13.
+- [x] T11 — Mismo fichero: `team_score` es síncrona y sin IO (`inspect.iscoroutinefunction` es `False`, y el módulo no importa `sqlalchemy`, `httpx`, `structlog` ni `logging`). Cubre: R12.
+- [x] T12 — Crear `tests/teams/test_domain/test_composition_slot_coverage.py`: componer con el catálogo del caso medido (`astronauta`, `planificador`, `constructor`) y `required = (astronaut, planner, symbolist)`; el equipo es `["astronauta", "planificador", "constructor"]`, el titular dice `cobertura 0.67 (hard 1.00, medium 0.75, soft 0.25)` y **no** contiene `soft 1.00`; las líneas son `hard-hard con astronauta: 1.00`, `medium-hard con planificador: 0.75`, `soft-hard con constructor: 0.25` (el `agent_level` sale del desempate de `best_level_coverage`, primer nivel de `LEVELS`). Cubre: R14.
+- [x] T13 — Mismo fichero: cada número `hard/medium/soft` del titular coincide con la puntuación del miembro asignado a ese nivel en su línea (comparar los tres pares, no el texto entero). Cubre: R14.
+- [x] T14 — Mismo fichero: con un catálogo sin el arquetipo exacto, el greedy sigue asignando un agente afín según eklegein a cada nivel y los tres niveles quedan `> 0` (p. ej. `r1=(creative, dreambuilder, futurist)`, `r2=(symbolist, dreambuilder, futurist)`, `r3=(futurist, dreambuilder, symbolist)` → 3 miembros, `coverage_hard == 0.5`, `coverage_medium == 0.375`, `coverage_soft == 0.25`). Cubre: R16.
+- [x] T15 — Mismo fichero: un agente no se asigna a dos niveles (`len(set(team.member_ids)) == len(team.member_ids)`) y `compose_team` es síncrona y sin IO. Cubre: R17, R18.
+
+## Tests existentes que se actualizan (conservando su intención)
+
+- [x] T16 — `tests/teams/test_domain/test_affinity.py`: sustituir los pares y perfiles que codificaban el grafo inventado por aristas de eklegein — `TestCoverage::test_level_coverage_related_archetype_is_between_zero_and_one` (perfil `hard=creative`), `…::test_level_coverage_unrelated_archetype_is_zero` (perfil `(planner, dreambuilder, futurist)`), `…::test_coverage_unrelated_profiles_is_zero` (perfil `(revolutionary, dreambuilder, dreambuilder)`), `…::test_coverage_related_archetype_is_between_zero_and_one` (perfil `(creative, symbolist, futurist)`) y `TestPairConviviality::test_related_profiles_are_more_convivial_than_clones` (perfiles con aristas `astronaut`–`creative`, `creative`–`planner` y `symbolist`–`revolutionary`). Cubre: R1, R3, R5, R19.
+- [x] T17 — `tests/teams/test_domain/test_affinity.py::TestTeamScore`: adaptar las llamadas a la firma nueva con el mapa `{"hard": …, "medium": …, "soft": …}`; en `test_team_score_with_one_member_has_no_conviviality` un solo slot deja los otros dos niveles a `0.0` → `coverage == pytest.approx(1/3)`; en `test_team_score_without_members_is_invalid` pasar `{}`. Cubre: R8, R9, R11, R19.
+- [x] T18 — `tests/teams/test_domain/test_composition.py`: actualizar los catálogos de `test_compose_team_leaves_out_an_already_chosen_agent` (`o1=(symbolist, dreambuilder, futurist)`, `o2=(astronaut, philosopher, philosopher)`) y `test_compose_team_falls_back_to_related_archetypes` (`r1=(creative, dreambuilder, futurist)`, `r2=(symbolist, dreambuilder, futurist)`, `r3=(futurist, dreambuilder, symbolist)`), para que sigan siendo 3 miembros con el grafo de eklegein. Cubre: R16, R19.
+- [x] T19 — `tests/teams/test_domain/test_composition_uncovered_hard.py`: usar un catálogo sin ninguna arista hacia `astronaut` (`c1=(revolutionary, dreambuilder, futurist)`), porque con eklegein `creative` **sí** cubre `astronaut`. Cubre: R19.
+
+## Verificación y cierre
+
+- [x] T20 — Confirmar sin cambios y en verde `tests/teams/test_presentation/test_teams_routes.py` (fakes, contrato HTTP) y `tests/layout/test_layer_dependencies.py` (dominio sin frameworks ni logging). Cubre: R12, R15, R18.
+- [x] T21 — Ejecutar `./init.sh` con todo verde y documentar el mapa `R<n> → test` en `progress/impl_afinidad.md`. Cubre: R19.

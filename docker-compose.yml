@@ -1,0 +1,84 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: coetus-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Sobreescribir la URL para usar el nombre de contenedor en la red Docker
+      DB_URL: postgresql+asyncpg://${POSTGRES_USER:-coetus_user}:${POSTGRES_PASSWORD:-coetus_pass123}@postgres:5432/${POSTGRES_NAME:-coetus_db}
+      # LM Studio en el host. Requiere activar "Serve on Local Network" en LM Studio
+      # (por defecto solo escucha en 127.0.0.1 y el contenedor no lo alcanza).
+      # Los valores del modelo salen del .env: asi se cambia de OpenRouter a LM Studio
+      # (o a cualquier servidor compatible con OpenAI) sin tocar este fichero.
+      LLM_BASE_URL: ${LLM_BASE_URL}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL}
+      LLM_RESPONSE_FORMAT: ${LLM_RESPONSE_FORMAT:-json_schema}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-180}
+      TZ: UTC
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${FASTAPI_PORT:-8089}:8089"
+    volumes:
+      # El workspace de ejecucion vive en TU disco: sobrevive a los rebuilds y
+      # puedes ver lo que escriben los agentes sin copiar nada.
+      - ./workspace:/app/.workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - coetus-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8089/healthz')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: coetus-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_NAME:-coetus_db}
+      POSTGRES_USER: ${POSTGRES_USER:-coetus_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coetus_pass123}
+      TZ: UTC
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - coetus-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-coetus_user} -d ${POSTGRES_NAME:-coetus_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  adminer:
+    image: adminer:latest
+    container_name: coetus-adminer
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      TZ: UTC
+    ports:
+      - "${ADMINER_PORT:-8080}:8080"
+    depends_on:
+      - postgres
+    networks:
+      - coetus-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  coetus-network:
+    driver: bridge
