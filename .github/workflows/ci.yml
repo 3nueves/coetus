@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "refactor/**"]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run test suite
+        run: pytest tests/ -q
+
+      - name: Check openapi.yaml is up to date
+        run: |
+          python scripts/export_openapi.py
+          git diff --exit-code openapi.yaml
