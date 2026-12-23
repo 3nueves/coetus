@@ -12,6 +12,8 @@ from coetus.execution.application.commands.reserve_artifact import ReserveArtifa
 from coetus.execution.application.queries.draft_contract import DraftContract
 from coetus.execution.application.queries.get_contract import GetContract
 from coetus.execution.application.queries.get_execution import GetExecution
+from coetus.execution.application.queries.list_executions import ListExecutions
+from coetus.execution.application.queries.list_unit_titles import ListUnitTitles
 from coetus.execution.application.queries.list_units import ListUnits
 from coetus.execution.infrastructure.adapters.agent_catalog_adapter import AgentCatalogAdapter
 from coetus.execution.infrastructure.adapters.task_read_adapter import TaskReadAdapter
@@ -135,6 +137,24 @@ def get_get_execution(
         execution_repository=repository,
         price_per_million_tokens=request.app.state.price_per_million_tokens,
     )
+
+
+def get_list_executions(
+    request: Request,
+    repository: Annotated[SQLAlchemyExecutionRepository, Depends(get_execution_repository)],
+) -> ListExecutions:
+    """Construye la query que lee las ejecuciones recientes."""
+    return ListExecutions(
+        execution_repository=repository,
+        price_per_million_tokens=request.app.state.price_per_million_tokens,
+    )
+
+
+def get_list_unit_titles(
+    repository: Annotated[SQLAlchemyContractRepository, Depends(get_contract_repository)],
+) -> ListUnitTitles:
+    """Construye la query que lee los títulos de las unidades de varios contratos."""
+    return ListUnitTitles(contract_repository=repository)
 
 
 def get_schedule_execution(

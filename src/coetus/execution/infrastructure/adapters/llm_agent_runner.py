@@ -9,6 +9,7 @@ from coetus.execution.application.exceptions import AgentRunError
 from coetus.execution.application.interfaces.agent_runner import AgentRunner
 from coetus.execution.domain.services.workspace_paths import resolve_artifact_path
 from coetus.execution.domain.value_objects.agent_context import AgentContext
+from coetus.shared.domain.exceptions import DomainException
 from coetus.shared.domain.token_usage import TokenUsage
 from coetus.shared.infrastructure.llm_json import error_message, first_json_value
 from coetus.shared.infrastructure.llm_usage import estimated_usage, provider_usage
@@ -126,11 +127,12 @@ class LlmAgentRunner(AgentRunner):
         workspace: str,
     ) -> AgentRunDTO:
         """Ejecuta la petición y escribe los ficheros solo si todas las rutas son suyas."""
+        context_payload = self._context_payload(context)
         payload: dict[str, object] = {
             "model": self._model,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": self._context_payload(context)},
+                {"role": "user", "content": context_payload},
             ],
             "temperature": 0,
         }
@@ -149,8 +151,22 @@ class LlmAgentRunner(AgentRunner):
         except httpx.HTTPError as exc:
             logger.warning("agent_runner_call_failed", unit_id=context.unit_id, error=str(exc))
             raise AgentRunError(error_message(exc)) from exc
+        usage = self._usage(response, SYSTEM_PROMPT + context_payload)
+        try:
+            written = self._write(response, context, workspace)
+        except (AgentRunError, DomainException, OSError) as exc:
+            raise AgentRunError(str(exc), usage=usage) from exc
+        logger.info("agent_runner_wrote", unit_id=context.unit_id, files=len(written))
+        return AgentRunDTO(written_paths=written, usage=usage or TokenUsage.zero())
+
+    def _write(
+        self,
+        response: httpx.Response,
+        context: AgentContext,
+        workspace: str,
+    ) -> list[str]:
+        """Parsea la respuesta, comprueba la propiedad y escribe los ficheros de la unidad."""
         files = self._parse(response)
-        usage = self._usage(response, SYSTEM_PROMPT + self._context_payload(context))
         for file in files:
             context.assert_can_write(file["path"])
             resolve_artifact_path(workspace, file["path"])
@@ -160,15 +176,27 @@ class LlmAgentRunner(AgentRunner):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(file["contenido"], encoding="utf-8")
             written.append(file["path"])
-        logger.info("agent_runner_wrote", unit_id=context.unit_id, files=len(written))
-        return AgentRunDTO(written_paths=written, usage=usage)
+        return written
 
     @staticmethod
-    def _usage(response: httpx.Response, prompt: str) -> TokenUsage:
-        """Uso de la llamada: el que reporta el proveedor o, si no viene, el estimado."""
-        payload = response.json()
-        content = payload["choices"][0]["message"]["content"]
-        return provider_usage(payload) or estimated_usage(prompt, content)
+    def _usage(response: httpx.Response, prompt: str) -> TokenUsage | None:
+        """Uso conocido de la llamada: el del proveedor, el estimado, o None si no se puede leer."""
+        try:
+            payload = response.json()
+        except ValueError:
+            return None
+        if not isinstance(payload, dict):
+            return None
+        reported = provider_usage(payload)
+        if reported is not None:
+            return reported
+        try:
+            content = payload["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError):
+            return None
+        if not isinstance(content, str):
+            return None
+        return estimated_usage(prompt, content)
 
     @staticmethod
     def _parse(response: httpx.Response) -> list[dict[str, str]]:

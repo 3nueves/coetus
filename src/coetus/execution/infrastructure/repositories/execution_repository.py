@@ -103,6 +103,20 @@ class SQLAlchemyExecutionRepository(ExecutionRepository):
         result = await self._session.execute(stmt)
         return result.rowcount == 1
 
+    async def find_recent(self, limit: int) -> list[Execution]:
+        """Devuelve las ejecuciones más recientes, con su plan y sus resultados."""
+        stmt = (
+            select(ExecutionModel)
+            .order_by(ExecutionModel.created_at.desc(), ExecutionModel.id.desc())
+            .limit(limit)
+        )
+        result = await self._session.execute(stmt)
+        executions = []
+        for model in result.scalars().all():
+            outcomes = await self._load_outcomes(model.id)
+            executions.append(self._model_to_entity(model, outcomes))
+        return executions
+
     async def _load_outcomes(self, execution_id: str) -> list[UnitOutcome]:
         """Carga los resultados de la ejecución ordenados por posición."""
         stmt = (

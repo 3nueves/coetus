@@ -32,3 +32,8 @@ class ExecutionRepository(ABC):
 
     @abstractmethod
     async def finish(self, execution_id: str, status: str, finished_at: datetime) -> bool: ...
+
+    @abstractmethod
+    async def find_recent(self, limit: int) -> list[Execution]:
+        """Devuelve las ejecuciones más recientes, con su plan y sus resultados."""
+        ...

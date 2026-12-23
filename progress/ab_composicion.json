@@ -1,23 +1,23 @@
 {
   "experiment": "ab-composicion",
   "fixtures_version": "1",
-  "generated_at": "2026-12-15T21:37:28.381557+00:00",
-  "workspaces_dir": "/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4",
-  "model": "openai/gpt-4o-mini",
+  "generated_at": "2026-12-21T12:12:49.848268+00:00",
+  "workspaces_dir": "/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-q0cd9j2k",
+  "model": "deepseek/deepseek-v4.1-flash",
   "base_url": "https://openrouter.ai/api/v1",
   "response_format": "json_schema",
-  "price_per_million_tokens": 0.15,
+  "price_per_million_tokens": 0.13,
   "repair_budget": 2,
   "repeats": 2,
   "verdict": {
     "rule": "gana el modo que pasa los criterios en más tareas; si los dos pasan en las mismas, empatan",
     "winner": "single_agent",
     "tasks_passed": {
-      "single_agent": 6,
-      "team_contract": 4
+      "single_agent": 7,
+      "team_contract": 6
     },
     "tasks_total": 7,
-    "sentence": "Gana el agente solo: pasa los criterios en 6 de 7 tareas, frente a 4 de 7 del equipo con contrato."
+    "sentence": "Gana el agente solo: pasa los criterios en 7 de 7 tareas, frente a 6 de 7 del equipo con contrato."
   },
   "tasks": [
     {
@@ -40,12 +40,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 343,
-                "output": 30,
-                "total": 373
+                "input": 337,
+                "output": 60,
+                "total": 397
               },
-              "cost": 5.6e-05,
-              "duration_seconds": 1.2081550000002608,
+              "cost": 5.2e-05,
+              "duration_seconds": 1.07698574999813,
               "files": [
                 "sumar.py"
               ],
@@ -64,12 +64,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 343,
-                "output": 30,
-                "total": 373
+                "input": 312,
+                "output": 74,
+                "total": 386
               },
-              "cost": 5.6e-05,
-              "duration_seconds": 1.2885815000045113,
+              "cost": 5e-05,
+              "duration_seconds": 1.0190403339802288,
               "files": [
                 "sumar.py"
               ],
@@ -97,12 +97,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 319,
-                "output": 30,
-                "total": 349
+                "input": 430,
+                "output": 76,
+                "total": 506
               },
-              "cost": 5.2e-05,
-              "duration_seconds": 1.2434074589982629,
+              "cost": 6.6e-05,
+              "duration_seconds": 0.9466012500342913,
               "files": [
                 "sumar.py"
               ],
@@ -129,12 +129,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 319,
-                "output": 30,
-                "total": 349
+                "input": 311,
+                "output": 114,
+                "total": 425
               },
-              "cost": 5.2e-05,
-              "duration_seconds": 1.1705602500005625,
+              "cost": 5.5e-05,
+              "duration_seconds": 1.4056492079980671,
               "files": [
                 "sumar.py"
               ],
@@ -166,9 +166,9 @@
           "passed": true,
           "attempts": 1.0,
           "retries": 0.0,
-          "tokens": 373.0,
-          "cost": 5.6e-05,
-          "duration_seconds": 1.248
+          "tokens": 391.5,
+          "cost": 5.1e-05,
+          "duration_seconds": 1.048
         },
         "team_contract": {
           "runs": 2,
@@ -176,9 +176,9 @@
           "passed": true,
           "attempts": 1.0,
           "retries": 0.0,
-          "tokens": 349.0,
-          "cost": 5.2e-05,
-          "duration_seconds": 1.207
+          "tokens": 465.5,
+          "cost": 6.1e-05,
+          "duration_seconds": 1.176
         }
       }
     },
@@ -202,12 +202,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 430,
-                "output": 141,
-                "total": 571
+                "input": 433,
+                "output": 433,
+                "total": 866
               },
-              "cost": 8.6e-05,
-              "duration_seconds": 2.2065652500023134,
+              "cost": 0.000113,
+              "duration_seconds": 2.4504580830107443,
               "files": [
                 "sumar_restar.py",
                 "multiplicar_dividir.py",
@@ -228,12 +228,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 430,
-                "output": 141,
-                "total": 571
+                "input": 552,
+                "output": 567,
+                "total": 1119
               },
-              "cost": 8.6e-05,
-              "duration_seconds": 3.8615952499967534,
+              "cost": 0.000145,
+              "duration_seconds": 1.7357671249774285,
               "files": [
                 "sumar_restar.py",
                 "multiplicar_dividir.py",
@@ -263,12 +263,12 @@
               "attempts": 3,
               "retries": 0,
               "tokens": {
-                "input": 1172,
-                "output": 214,
-                "total": 1386
+                "input": 1510,
+                "output": 401,
+                "total": 1911
               },
-              "cost": 0.000208,
-              "duration_seconds": 5.691521999993711,
+              "cost": 0.000248,
+              "duration_seconds": 3.4193448339938186,
               "files": [
                 "sumar_restar.py",
                 "multiplicar_dividir.py",
@@ -311,12 +311,12 @@
               "attempts": 3,
               "retries": 0,
               "tokens": {
-                "input": 1172,
-                "output": 214,
-                "total": 1386
+                "input": 1539,
+                "output": 439,
+                "total": 1978
               },
-              "cost": 0.000208,
-              "duration_seconds": 5.639401833002921,
+              "cost": 0.000257,
+              "duration_seconds": 3.256394875003025,
               "files": [
                 "sumar_restar.py",
                 "multiplicar_dividir.py",
@@ -364,9 +364,9 @@
           "passed": true,
           "attempts": 1.0,
           "retries": 0.0,
-          "tokens": 571.0,
-          "cost": 8.6e-05,
-          "duration_seconds": 3.034
+          "tokens": 992.5,
+          "cost": 0.000129,
+          "duration_seconds": 2.093
         },
         "team_contract": {
           "runs": 2,
@@ -374,9 +374,9 @@
           "passed": true,
           "attempts": 3.0,
           "retries": 0.0,
-          "tokens": 1386.0,
-          "cost": 0.000208,
-          "duration_seconds": 5.665
+          "tokens": 1944.5,
+          "cost": 0.000253,
+          "duration_seconds": 3.338
         }
       }
     },
@@ -401,12 +401,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 424,
-                "output": 158,
-                "total": 582
+                "input": 540,
+                "output": 934,
+                "total": 1474
               },
-              "cost": 8.7e-05,
-              "duration_seconds": 2.861555542011047,
+              "cost": 0.000192,
+              "duration_seconds": 3.4732614579843357,
               "files": [
                 "iban.py"
               ],
@@ -427,15 +427,15 @@
             },
             {
               "passed": true,
-              "attempts": 2,
-              "retries": 1,
+              "attempts": 1,
+              "retries": 0,
               "tokens": {
-                "input": 937,
-                "output": 235,
-                "total": 1172
+                "input": 540,
+                "output": 552,
+                "total": 1092
               },
-              "cost": 0.000176,
-              "duration_seconds": 4.110535208004876,
+              "cost": 0.000142,
+              "duration_seconds": 2.318982666998636,
               "files": [
                 "iban.py"
               ],
@@ -468,12 +468,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 337,
-                "output": 96,
-                "total": 433
+                "input": 326,
+                "output": 6701,
+                "total": 7027
               },
-              "cost": 6.5e-05,
-              "duration_seconds": 1.9311200420052046,
+              "cost": 0.000914,
+              "duration_seconds": 24.079571542039048,
               "files": [
                 "iban.py"
               ],
@@ -487,7 +487,7 @@
                 {
                   "criterion": "python3 -c \"from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\"",
                   "passed": false,
-                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/iban/team_contract/r1/iban.py)"
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-q0cd9j2k/iban/team_contract/r1/iban.py). Did you mean: 'es_iban_valido'?"
                 }
               ],
               "units": [
@@ -505,12 +505,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 337,
-                "output": 97,
-                "total": 434
+                "input": 445,
+                "output": 1692,
+                "total": 2137
               },
-              "cost": 6.5e-05,
-              "duration_seconds": 1.8669857089989819,
+              "cost": 0.000278,
+              "duration_seconds": 5.5817650409881026,
               "files": [
                 "iban.py"
               ],
@@ -524,7 +524,7 @@
                 {
                   "criterion": "python3 -c \"from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\"",
                   "passed": false,
-                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/iban/team_contract/r2/iban.py)"
+                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-q0cd9j2k/iban/team_contract/r2/iban.py)"
                 }
               ],
               "units": [
@@ -545,11 +545,11 @@
           "runs": 2,
           "runs_passed": 2,
           "passed": true,
-          "attempts": 1.5,
-          "retries": 0.5,
-          "tokens": 877.0,
-          "cost": 0.000131,
-          "duration_seconds": 3.486
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 1283.0,
+          "cost": 0.000167,
+          "duration_seconds": 2.896
         },
         "team_contract": {
           "runs": 2,
@@ -557,9 +557,9 @@
           "passed": false,
           "attempts": 1.0,
           "retries": 0.0,
-          "tokens": 433.5,
-          "cost": 6.5e-05,
-          "duration_seconds": 1.899
+          "tokens": 4582.0,
+          "cost": 0.000596,
+          "duration_seconds": 14.831
         }
       }
     },
@@ -583,12 +583,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 377,
-                "output": 173,
-                "total": 550
+                "input": 495,
+                "output": 636,
+                "total": 1131
               },
-              "cost": 8.2e-05,
-              "duration_seconds": 2.7150132910028333,
+              "cost": 0.000147,
+              "duration_seconds": 1.8665238750400022,
               "files": [
                 "estadisticas.py",
                 "informe.py"
@@ -608,12 +608,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 377,
-                "output": 173,
-                "total": 550
+                "input": 495,
+                "output": 602,
+                "total": 1097
               },
-              "cost": 8.2e-05,
-              "duration_seconds": 2.9257985840085894,
+              "cost": 0.000143,
+              "duration_seconds": 1.7210786250070669,
               "files": [
                 "estadisticas.py",
                 "informe.py"
@@ -642,12 +642,12 @@
               "attempts": 2,
               "retries": 0,
               "tokens": {
-                "input": 728,
-                "output": 175,
-                "total": 903
+                "input": 964,
+                "output": 1278,
+                "total": 2242
               },
-              "cost": 0.000135,
-              "duration_seconds": 3.61467912500666,
+              "cost": 0.000291,
+              "duration_seconds": 4.7945123329991475,
               "files": [
                 "estadisticas.py",
                 "informe.py"
@@ -682,12 +682,12 @@
               "attempts": 2,
               "retries": 0,
               "tokens": {
-                "input": 728,
-                "output": 182,
-                "total": 910
+                "input": 964,
+                "output": 1207,
+                "total": 2171
               },
-              "cost": 0.000137,
-              "duration_seconds": 3.9443177500070306,
+              "cost": 0.000282,
+              "duration_seconds": 4.116405875014607,
               "files": [
                 "estadisticas.py",
                 "informe.py"
@@ -727,9 +727,9 @@
           "passed": true,
           "attempts": 1.0,
           "retries": 0.0,
-          "tokens": 550.0,
-          "cost": 8.2e-05,
-          "duration_seconds": 2.82
+          "tokens": 1114.0,
+          "cost": 0.000145,
+          "duration_seconds": 1.794
         },
         "team_contract": {
           "runs": 2,
@@ -737,9 +737,9 @@
           "passed": true,
           "attempts": 2.0,
           "retries": 0.0,
-          "tokens": 906.5,
-          "cost": 0.000136,
-          "duration_seconds": 3.779
+          "tokens": 2206.5,
+          "cost": 0.000287,
+          "duration_seconds": 4.455
         }
       }
     },
@@ -763,12 +763,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 410,
-                "output": 241,
-                "total": 651
+                "input": 403,
+                "output": 1422,
+                "total": 1825
               },
-              "cost": 9.8e-05,
-              "duration_seconds": 3.589340833001188,
+              "cost": 0.000237,
+              "duration_seconds": 6.029600584006403,
               "files": [
                 "auth.py"
               ],
@@ -787,12 +787,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 410,
-                "output": 212,
-                "total": 622
+                "input": 522,
+                "output": 827,
+                "total": 1349
               },
-              "cost": 9.3e-05,
-              "duration_seconds": 3.04363304200524,
+              "cost": 0.000175,
+              "duration_seconds": 2.696643083007075,
               "files": [
                 "auth.py"
               ],
@@ -820,12 +820,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 362,
-                "output": 95,
-                "total": 457
+                "input": 471,
+                "output": 1564,
+                "total": 2035
               },
-              "cost": 6.9e-05,
-              "duration_seconds": 2.0659864579938585,
+              "cost": 0.000265,
+              "duration_seconds": 4.478902832954191,
               "files": [
                 "auth.py"
               ],
@@ -852,12 +852,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 362,
-                "output": 97,
-                "total": 459
+                "input": 471,
+                "output": 1059,
+                "total": 1530
               },
-              "cost": 6.9e-05,
-              "duration_seconds": 1.851545083001838,
+              "cost": 0.000199,
+              "duration_seconds": 3.3709880000096746,
               "files": [
                 "auth.py"
               ],
@@ -889,9 +889,9 @@
           "passed": true,
           "attempts": 1.0,
           "retries": 0.0,
-          "tokens": 636.5,
-          "cost": 9.5e-05,
-          "duration_seconds": 3.316
+          "tokens": 1587.0,
+          "cost": 0.000206,
+          "duration_seconds": 4.363
         },
         "team_contract": {
           "runs": 2,
@@ -899,9 +899,9 @@
           "passed": true,
           "attempts": 1.0,
           "retries": 0.0,
-          "tokens": 458.0,
-          "cost": 6.9e-05,
-          "duration_seconds": 1.959
+          "tokens": 1782.5,
+          "cost": 0.000232,
+          "duration_seconds": 3.925
         }
       }
     },
@@ -925,12 +925,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 459,
-                "output": 199,
-                "total": 658
+                "input": 587,
+                "output": 1864,
+                "total": 2451
               },
-              "cost": 9.9e-05,
-              "duration_seconds": 2.923222083001747,
+              "cost": 0.000319,
+              "duration_seconds": 5.0556175409583375,
               "files": [
                 "parser.py",
                 "agregado.py",
@@ -951,12 +951,12 @@
               "attempts": 1,
               "retries": 0,
               "tokens": {
-                "input": 459,
-                "output": 199,
-                "total": 658
+                "input": 468,
+                "output": 2137,
+                "total": 2605
               },
-              "cost": 9.9e-05,
-              "duration_seconds": 3.1247409999923548,
+              "cost": 0.000339,
+              "duration_seconds": 9.43503591697663,
               "files": [
                 "parser.py",
                 "agregado.py",
@@ -982,16 +982,16 @@
           ],
           "runs": [
             {
-              "passed": false,
-              "attempts": 5,
-              "retries": 2,
+              "passed": true,
+              "attempts": 3,
+              "retries": 0,
               "tokens": {
-                "input": 2356,
-                "output": 281,
-                "total": 2637
+                "input": 1593,
+                "output": 2325,
+                "total": 3918
               },
-              "cost": 0.000396,
-              "duration_seconds": 7.414133708996815,
+              "cost": 0.000509,
+              "duration_seconds": 8.896604667010251,
               "files": [
                 "parser.py",
                 "agregado.py",
@@ -1001,8 +1001,8 @@
               "criteria": [
                 {
                   "criterion": "python3 -c \"from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\"",
-                  "passed": false,
-                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\n                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\nAssertionError"
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
                 }
               ],
               "units": [
@@ -1023,23 +1023,23 @@
                 {
                   "unit_id": "u3",
                   "agent_id": "ag-2",
-                  "status": "escalada",
-                  "attempts": 3,
-                  "reason": "la unidad agotó sus reintentos"
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
                 }
               ]
             },
             {
-              "passed": false,
-              "attempts": 5,
-              "retries": 2,
+              "passed": true,
+              "attempts": 3,
+              "retries": 0,
               "tokens": {
-                "input": 2356,
-                "output": 280,
-                "total": 2636
+                "input": 1593,
+                "output": 2586,
+                "total": 4179
               },
-              "cost": 0.000395,
-              "duration_seconds": 7.191136708002887,
+              "cost": 0.000543,
+              "duration_seconds": 9.268322082993109,
               "files": [
                 "parser.py",
                 "agregado.py",
@@ -1049,8 +1049,8 @@
               "criteria": [
                 {
                   "criterion": "python3 -c \"from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\"",
-                  "passed": false,
-                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\\nmadrid,10\\nlugo,5\\nmadrid,7\\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')\n                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\nAssertionError"
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
                 }
               ],
               "units": [
@@ -1071,9 +1071,9 @@
                 {
                   "unit_id": "u3",
                   "agent_id": "ag-2",
-                  "status": "escalada",
-                  "attempts": 3,
-                  "reason": "la unidad agotó sus reintentos"
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
                 }
               ]
             }
@@ -1087,19 +1087,19 @@
           "passed": true,
           "attempts": 1.0,
           "retries": 0.0,
-          "tokens": 658.0,
-          "cost": 9.9e-05,
-          "duration_seconds": 3.024
+          "tokens": 2528.0,
+          "cost": 0.000329,
+          "duration_seconds": 7.245
         },
         "team_contract": {
           "runs": 2,
-          "runs_passed": 0,
-          "passed": false,
-          "attempts": 5.0,
-          "retries": 2.0,
-          "tokens": 2636.5,
-          "cost": 0.000396,
-          "duration_seconds": 7.303
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 3.0,
+          "retries": 0.0,
+          "tokens": 4048.5,
+          "cost": 0.000526,
+          "duration_seconds": 9.082
         }
       }
     },
@@ -1119,87 +1119,16 @@
           ],
           "runs": [
             {
-              "passed": false,
-              "attempts": 2,
-              "retries": 1,
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
               "tokens": {
-                "input": 2127,
-                "output": 2633,
-                "total": 4760
+                "input": 1087,
+                "output": 7516,
+                "total": 8603
               },
-              "cost": 0.000714,
-              "duration_seconds": 29.905675082991365,
-              "files": [
-                "modelos.py",
-                "validacion.py",
-                "almacen.py",
-                "filtros.py",
-                "informe.py",
-                "exportador.py",
-                "servicio.py",
-                "cli.py"
-              ],
-              "reason": "el modo de un solo agente no tiene un segundo agente a quien cambiar",
-              "criteria": [
-                {
-                  "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
-                  "passed": false,
-                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ~~~~~~~~~^^\n  File \"/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/gestor/single_agent/r1/servicio.py\", line 31, in resumen\n    return resumen(self.almacen.listar())\n           ^^^^^^^\nNameError: name 'resumen' is not defined. Did you mean: 'self.resumen'?"
-                }
-              ],
-              "units": []
-            },
-            {
-              "passed": false,
-              "attempts": 2,
-              "retries": 1,
-              "tokens": {
-                "input": 2127,
-                "output": 2633,
-                "total": 4760
-              },
-              "cost": 0.000714,
-              "duration_seconds": 30.454875499999616,
-              "files": [
-                "modelos.py",
-                "validacion.py",
-                "almacen.py",
-                "filtros.py",
-                "informe.py",
-                "exportador.py",
-                "servicio.py",
-                "cli.py"
-              ],
-              "reason": "el modo de un solo agente no tiene un segundo agente a quien cambiar",
-              "criteria": [
-                {
-                  "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
-                  "passed": false,
-                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ~~~~~~~~~^^\n  File \"/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/gestor/single_agent/r2/servicio.py\", line 32, in resumen\n    return resumen(self.almacen.listar())\n  File \"/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/gestor/single_agent/r2/informe.py\", line 5, in resumen\n    vencidas = len([t for t in tareas if t.estado == 'pendiente' and t.vencimiento < 'hoy'])\n                                                                     ^^^^^^^^^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'NoneType' and 'str'"
-                }
-              ],
-              "units": []
-            }
-          ]
-        },
-        "team_contract": {
-          "members": [
-            "ag-1",
-            "ag-2",
-            "ag-6"
-          ],
-          "runs": [
-            {
-              "passed": false,
-              "attempts": 11,
-              "retries": 3,
-              "tokens": {
-                "input": 6689,
-                "output": 1750,
-                "total": 8439
-              },
-              "cost": 0.001266,
-              "duration_seconds": 28.015689708001446,
+              "cost": 0.001118,
+              "duration_seconds": 16.636151459009852,
               "files": [
                 "modelos.py",
                 "validacion.py",
@@ -1214,8 +1143,79 @@
               "criteria": [
                 {
                   "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
-                  "passed": false,
-                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            },
+            {
+              "passed": true,
+              "attempts": 1,
+              "retries": 0,
+              "tokens": {
+                "input": 968,
+                "output": 10928,
+                "total": 11896
+              },
+              "cost": 0.001546,
+              "duration_seconds": 44.601348916999996,
+              "files": [
+                "modelos.py",
+                "validacion.py",
+                "almacen.py",
+                "filtros.py",
+                "informe.py",
+                "exportador.py",
+                "servicio.py",
+                "cli.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
+                }
+              ],
+              "units": []
+            }
+          ]
+        },
+        "team_contract": {
+          "members": [
+            "ag-1",
+            "ag-2",
+            "ag-6"
+          ],
+          "runs": [
+            {
+              "passed": true,
+              "attempts": 9,
+              "retries": 1,
+              "tokens": {
+                "input": 6185,
+                "output": 52350,
+                "total": 58535
+              },
+              "cost": 0.00761,
+              "duration_seconds": 180.02429262496298,
+              "files": [
+                "modelos.py",
+                "validacion.py",
+                "almacen.py",
+                "filtros.py",
+                "informe.py",
+                "exportador.py",
+                "servicio.py",
+                "cli.py"
+              ],
+              "reason": null,
+              "criteria": [
+                {
+                  "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
                 }
               ],
               "units": [
@@ -1249,9 +1249,9 @@
                 },
                 {
                   "unit_id": "u5",
-                  "agent_id": "ag-1",
+                  "agent_id": "ag-6",
                   "status": "entregada",
-                  "attempts": 3,
+                  "attempts": 1,
                   "reason": null
                 },
                 {
@@ -1278,29 +1278,32 @@
               ]
             },
             {
-              "passed": false,
-              "attempts": 7,
-              "retries": 2,
+              "passed": true,
+              "attempts": 8,
+              "retries": 0,
               "tokens": {
-                "input": 4233,
-                "output": 965,
-                "total": 5198
+                "input": 5120,
+                "output": 36553,
+                "total": 41673
               },
-              "cost": 0.00078,
-              "duration_seconds": 15.694048374993145,
+              "cost": 0.005417,
+              "duration_seconds": 107.91430445801234,
               "files": [
                 "modelos.py",
                 "validacion.py",
                 "almacen.py",
                 "filtros.py",
-                "informe.py"
+                "informe.py",
+                "exportador.py",
+                "servicio.py",
+                "cli.py"
               ],
               "reason": null,
               "criteria": [
                 {
                   "criterion": "python3 -c \"import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\"",
-                  "passed": false,
-                  "log": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'servicio'"
+                  "passed": true,
+                  "log": "el criterio salió con código 0"
                 }
               ],
               "units": [
@@ -1334,10 +1337,31 @@
                 },
                 {
                   "unit_id": "u5",
+                  "agent_id": "ag-6",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u6",
+                  "agent_id": "ag-6",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u7",
                   "agent_id": "ag-1",
-                  "status": "escalada",
-                  "attempts": 3,
-                  "reason": "la unidad agotó sus reintentos"
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
+                },
+                {
+                  "unit_id": "u8",
+                  "agent_id": "ag-2",
+                  "status": "entregada",
+                  "attempts": 1,
+                  "reason": null
                 }
               ]
             }
@@ -1347,23 +1371,23 @@
       "aggregate": {
         "single_agent": {
           "runs": 2,
-          "runs_passed": 0,
-          "passed": false,
-          "attempts": 2.0,
-          "retries": 1.0,
-          "tokens": 4760.0,
-          "cost": 0.000714,
-          "duration_seconds": 30.18
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 10249.5,
+          "cost": 0.001332,
+          "duration_seconds": 30.619
         },
         "team_contract": {
           "runs": 2,
-          "runs_passed": 0,
-          "passed": false,
-          "attempts": 9.0,
-          "retries": 2.5,
-          "tokens": 6818.5,
-          "cost": 0.001023,
-          "duration_seconds": 21.855
+          "runs_passed": 2,
+          "passed": true,
+          "attempts": 8.5,
+          "retries": 0.5,
+          "tokens": 50104.0,
+          "cost": 0.006514,
+          "duration_seconds": 143.969
         }
       }
     }
@@ -1371,25 +1395,25 @@
   "totals": {
     "single_agent": {
       "tasks": 7,
-      "tasks_passed": 6,
+      "tasks_passed": 7,
       "runs": 14,
-      "runs_passed": 12,
-      "attempts": 1.214,
-      "retries": 0.214,
-      "tokens": 1203.643,
-      "cost": 0.000181,
-      "duration_seconds": 6.73
+      "runs_passed": 14,
+      "attempts": 1.0,
+      "retries": 0.0,
+      "tokens": 2592.214,
+      "cost": 0.000337,
+      "duration_seconds": 7.151
     },
     "team_contract": {
       "tasks": 7,
-      "tasks_passed": 4,
+      "tasks_passed": 6,
       "runs": 14,
-      "runs_passed": 8,
-      "attempts": 3.143,
-      "retries": 0.643,
-      "tokens": 1855.429,
-      "cost": 0.000278,
-      "duration_seconds": 6.238
+      "runs_passed": 12,
+      "attempts": 2.786,
+      "retries": 0.071,
+      "tokens": 9304.786,
+      "cost": 0.00121,
+      "duration_seconds": 25.825
     }
   },
   "by_size": {
@@ -1413,10 +1437,10 @@
         "winner": "single_agent",
         "tasks_passed": {
           "single_agent": 6,
-          "team_contract": 4
+          "team_contract": 5
         },
         "tasks_total": 6,
-        "sentence": "Gana el agente solo: pasa los criterios en 6 de 6 tareas, frente a 4 de 6 del equipo con contrato."
+        "sentence": "Gana el agente solo: pasa los criterios en 6 de 6 tareas, frente a 5 de 6 del equipo con contrato."
       },
       "modes": {
         "single_agent": {
@@ -1424,22 +1448,22 @@
           "tasks_passed": 6,
           "runs": 12,
           "runs_passed": 12,
-          "attempts": 1.083,
-          "retries": 0.083,
-          "tokens": 610.917,
-          "cost": 9.2e-05,
-          "duration_seconds": 2.822
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 1316.0,
+          "cost": 0.000171,
+          "duration_seconds": 3.24
         },
         "team_contract": {
           "tasks": 6,
-          "tasks_passed": 4,
+          "tasks_passed": 5,
           "runs": 12,
-          "runs_passed": 8,
-          "attempts": 2.167,
-          "retries": 0.333,
-          "tokens": 1028.25,
-          "cost": 0.000154,
-          "duration_seconds": 3.635
+          "runs_passed": 10,
+          "attempts": 1.833,
+          "retries": 0.0,
+          "tokens": 2504.917,
+          "cost": 0.000326,
+          "duration_seconds": 6.135
         }
       }
     },
@@ -1455,34 +1479,34 @@
         "rule": "gana el modo que pasa los criterios en más tareas; si los dos pasan en las mismas, empatan",
         "winner": "tie",
         "tasks_passed": {
-          "single_agent": 0,
-          "team_contract": 0
+          "single_agent": 1,
+          "team_contract": 1
         },
         "tasks_total": 1,
-        "sentence": "Empatan: los dos modos pasan los criterios en 0 de 1 tareas."
+        "sentence": "Empatan: los dos modos pasan los criterios en 1 de 1 tareas."
       },
       "modes": {
         "single_agent": {
           "tasks": 1,
-          "tasks_passed": 0,
+          "tasks_passed": 1,
           "runs": 2,
-          "runs_passed": 0,
-          "attempts": 2.0,
-          "retries": 1.0,
-          "tokens": 4760.0,
-          "cost": 0.000714,
-          "duration_seconds": 30.18
+          "runs_passed": 2,
+          "attempts": 1.0,
+          "retries": 0.0,
+          "tokens": 10249.5,
+          "cost": 0.001332,
+          "duration_seconds": 30.619
         },
         "team_contract": {
           "tasks": 1,
-          "tasks_passed": 0,
+          "tasks_passed": 1,
           "runs": 2,
-          "runs_passed": 0,
-          "attempts": 9.0,
-          "retries": 2.5,
-          "tokens": 6818.5,
-          "cost": 0.001023,
-          "duration_seconds": 21.855
+          "runs_passed": 2,
+          "attempts": 8.5,
+          "retries": 0.5,
+          "tokens": 50104.0,
+          "cost": 0.006514,
+          "duration_seconds": 143.969
         }
       }
     }

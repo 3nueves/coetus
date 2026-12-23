@@ -11,8 +11,6 @@ import pytest
 from coetus.execution.application.exceptions import AgentRunError
 from coetus.execution.domain.entities.artifact import Artifact
 from coetus.execution.domain.entities.unit import Unit
-from coetus.execution.domain.exceptions.contract import ArtifactNotOwnedError
-from coetus.execution.domain.exceptions.execution import InvalidWorkspacePathError
 from coetus.execution.domain.services.agent_context_builder import build_agent_context
 from coetus.execution.domain.value_objects.agent_context import AgentContext
 from coetus.execution.domain.value_objects.artifact_status import (
@@ -277,9 +275,10 @@ class TestLlmAgentRunnerOwnership:
             _content_handler(_files(("src/u1.py", "mío"), ("src/u2.py", "ajeno"))),
         )
 
-        with pytest.raises(ArtifactNotOwnedError):
+        with pytest.raises(AgentRunError) as exc_info:
             await runner.run(_context(), WORKSPACE)
 
+        assert "src/u2.py" in str(exc_info.value)
         assert not (tmp_path / WORKSPACE).exists()
 
     async def test_a_path_that_escapes_writes_nothing(self, tmp_path: Path) -> None:
@@ -290,9 +289,10 @@ class TestLlmAgentRunnerOwnership:
             _content_handler(_files(("src/u1.py", "mío"), (escaping, "fuera"))),
         )
 
-        with pytest.raises(InvalidWorkspacePathError):
+        with pytest.raises(AgentRunError) as exc_info:
             await runner.run(_context(artifacts=["src/u1.py", escaping]), WORKSPACE)
 
+        assert "fuera.py" in str(exc_info.value)
         assert not (tmp_path / WORKSPACE).exists()
 
     async def test_an_absolute_path_writes_nothing(self, tmp_path: Path) -> None:
@@ -300,7 +300,7 @@ class TestLlmAgentRunnerOwnership:
         absolute = "/tmp/fuera.py"
         runner = _runner(tmp_path, _content_handler(_files((absolute, "fuera"))))
 
-        with pytest.raises(InvalidWorkspacePathError):
+        with pytest.raises(AgentRunError):
             await runner.run(_context(artifacts=[absolute]), WORKSPACE)
 
         assert not (tmp_path / WORKSPACE).exists()
@@ -537,7 +537,7 @@ class TestLlmAgentRunnerRetryContext:
             _content_handler(_files(("src/u1.py", "mío"), ("src/u2.py", "ajeno"))),
         )
 
-        with pytest.raises(ArtifactNotOwnedError):
+        with pytest.raises(AgentRunError):
             await runner.run(_context(previous_error="1 failed"), WORKSPACE)
 
         assert not (tmp_path / WORKSPACE).exists()
@@ -550,7 +550,7 @@ class TestLlmAgentRunnerRetryContext:
             _content_handler(_files(("src/u1.py", "mío"), (escaping, "fuera"))),
         )
 
-        with pytest.raises(InvalidWorkspacePathError):
+        with pytest.raises(AgentRunError):
             await runner.run(
                 _context(artifacts=["src/u1.py", escaping], previous_error="1 failed"),
                 WORKSPACE,
@@ -626,3 +626,58 @@ class TestLlmAgentRunnerUsage:
         prompt = _sent_prompt(calls[0])
         assert result.usage.input_tokens == math.ceil(len(prompt) / 3)
         assert result.usage.output_tokens == math.ceil(len(content) / 3)
+
+
+class TestLlmAgentRunnerUsageOnRejection:
+    async def test_a_rejected_write_reports_the_known_usage(self, tmp_path: Path) -> None:
+        """Un fichero ajeno se rechaza, pero el uso conocido del turno viaja en el error (C1)."""
+        usage = {"prompt_tokens": 1200, "completion_tokens": 300}
+        runner = _runner(
+            tmp_path,
+            _usage_handler(_files(("src/u1.py", "mío"), ("src/u2.py", "ajeno")), usage),
+        )
+
+        with pytest.raises(AgentRunError) as exc_info:
+            await runner.run(_context(), WORKSPACE)
+
+        assert exc_info.value.usage == TokenUsage(input_tokens=1200, output_tokens=300)
+        assert not (tmp_path / WORKSPACE).exists()
+
+    async def test_an_unparseable_response_reports_the_known_usage(self, tmp_path: Path) -> None:
+        """Una respuesta ilegible se rechaza, pero el uso conocido del turno viaja en el error (C2)."""
+        usage = {"prompt_tokens": 800, "completion_tokens": 200}
+        runner = _runner(tmp_path, _usage_handler("esto no es JSON", usage))
+
+        with pytest.raises(AgentRunError) as exc_info:
+            await runner.run(_context(), WORKSPACE)
+
+        assert exc_info.value.usage == TokenUsage(input_tokens=800, output_tokens=200)
+        assert not (tmp_path / WORKSPACE).exists()
+
+    async def test_a_rejected_write_estimates_when_the_provider_does_not_report_it(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        """Sin bloque `usage`, el rechazo estima el uso a partir del prompt y la respuesta."""
+        calls: list[httpx.Request] = []
+        content = _files(("src/u1.py", "mío"), ("src/u2.py", "ajeno"))
+        runner = _runner(tmp_path, _content_handler(content, calls))
+
+        with pytest.raises(AgentRunError) as exc_info:
+            await runner.run(_context(), WORKSPACE)
+
+        assert exc_info.value.usage == estimated_usage(_sent_prompt(calls[0]), content)
+
+    async def test_a_response_without_readable_usage_reports_none(self, tmp_path: Path) -> None:
+        """Si el cuerpo no es JSON no hay uso que leer: el error no inventa ninguna cifra (C4)."""
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, content=b"<html>no es json</html>")
+
+        runner = _runner(tmp_path, handler)
+
+        with pytest.raises(AgentRunError) as exc_info:
+            await runner.run(_context(), WORKSPACE)
+
+        assert exc_info.value.usage is None
+        assert not (tmp_path / WORKSPACE).exists()

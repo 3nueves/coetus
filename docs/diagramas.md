@@ -209,3 +209,67 @@ Cuando el **criterio** falla, se repara **esa unidad** — y solo esa:
 
   ./workspace/   lo que escriben los agentes (bind mount: tu disco)
 ```
+
+---
+
+---
+
+---
+
+---
+
+## 7. El proceso, paso a paso (secuencia)
+
+### 7.1 Una ejecución, de principio a fin
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor T as Tú
+    participant P as Programa
+    participant M as Modelo
+    participant R as Registro
+    participant C as Criterio
+
+    T->>P: escribes la tarea en una frase
+    P->>M: clasifica la frase
+    M-->>P: tareas con perfil (hard / medium / soft)
+    Note over P: compone el equipo<br/>(aritmética pura, sin modelo)
+    P->>R: crea el contrato
+    R-->>P: unidades, artefactos y criterios (congelados)
+    loop por cada unidad, en orden de dependencias
+        P->>R: reserva sus artefactos
+        R-->>P: concedido — o rechazado si ya no está libre
+        P->>M: pide la unidad (solo su contexto)
+        M-->>P: el contenido de SUS ficheros
+        P->>C: ejecuta el criterio (un comando)
+        C-->>P: 0 = pasa · otro = falla
+        alt pasa
+            P->>R: entrega la unidad (handoff)
+        else falla
+            Note over P: N1 reintenta · N2 cambia de agente · N3 recompone<br/>y si no lo arregla, para y te avisa
+        end
+    end
+    T->>P: ¿cómo va?
+    P-->>T: estado, intentos, tokens y coste
+```
+
+### 7.2 Quién habla con quién
+
+```mermaid
+flowchart LR
+    T([Tú]) -->|frase · estado| P[Programa]
+    P -->|entiende la frase<br/>y escribe el código| M[Modelo]
+    P -->|reserva y entrega| R[Registro de artefactos]
+    P -->|lanza el comando| C[Criterio]
+    P -->|da el contexto<br/>y recibe los ficheros| A[Agentes]
+```
+
+**Entre los agentes no hay ninguna flecha: no se hablan.** Lo que evita que dos agentes se
+pisen no es que acuerden nada, es que el **registro rechaza** al segundo que pide un fichero
+que ya es de otro. Hablar para eso costaría N² mensajes y no cambiaría el resultado.
+
+**Si algún día se añade comunicación**, sería una flecha nueva `Agentes <-> Agentes` con tres
+reglas: solo entre unidades que **comparten una interfaz**, solo **para decidir** (nunca para
+coordinarse) y con **presupuesto de mensajes**. Y el mensaje no cambiaría el estado: el cambio
+lo seguiría haciendo el registro.

@@ -204,6 +204,9 @@ class RunExecution:
                 run_result = await self._agent_runner.run(context, execution.workspace.value)
             except Exception as exc:
                 reason = f"{AGENT_FAILED_REASON}: {exc}"
+                usage = self._known_usage(exc)
+                if usage is not None:
+                    await self._record_usage(execution, usage)
                 attempts.append(
                     UnitAttempt(
                         level=level,
@@ -211,6 +214,7 @@ class RunExecution:
                         passed=False,
                         reason=reason,
                         criterion_log="",
+                        usage=usage if usage is not None else TokenUsage.zero(),
                     )
                 )
                 return UnitOutcome.failed(unit.id, reason, "", attempts)
@@ -297,6 +301,12 @@ class RunExecution:
         execution.record_usage(usage)
         await self._execution_repo.record_usage(execution.id, execution.tokens_spent)
         await self._commit()
+
+    @staticmethod
+    def _known_usage(error: BaseException) -> TokenUsage | None:
+        """Uso que el puerto pudo conocer antes de fallar, o None si el error no lo trae."""
+        usage = getattr(error, "usage", None)
+        return usage if isinstance(usage, TokenUsage) else None
 
     async def _next_repair(
         self,

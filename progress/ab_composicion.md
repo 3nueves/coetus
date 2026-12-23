@@ -6,15 +6,15 @@ La muestra tiene **tareas pequeñas y una grande**: seis de una a tres unidades 
 
 ## Cabecera
 
-- Modelo: `openai/gpt-4o-mini`
+- Modelo: `deepseek/deepseek-v4.1-flash`
 - URL del modelo: `https://openrouter.ai/api/v1`
 - Formato de respuesta: `json_schema`
 - Versión de las fixtures: `1`
-- Precio del millón de tokens: 0.15
+- Precio del millón de tokens: 0.13
 - Presupuesto de reintentos por unidad: 2
 - Repeticiones por tarea y modo: 2
-- Marca de tiempo del experimento: 2026-12-15T21:37:28.381557+00:00
-- Workspaces: `/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4`
+- Marca de tiempo del experimento: 2026-12-21T12:12:49.848268+00:00
+- Workspaces: `/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-q0cd9j2k`
 
 ## Qué se mide y con qué regla
 
@@ -30,20 +30,20 @@ La muestra tiene **tareas pequeñas y una grande**: seis de una a tres unidades 
 
 | Tarea | Dificultad | Unidades | Modo | Ejecuciones pasadas | Criterios pasados | Intentos | Reintentos | Tokens | Coste | Tiempo (s) | Motivo del fallo |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| suma | trivial | 1 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 373.0 | 5.6e-05 | 1.248 | — |
-| suma | trivial | 1 | team_contract | 2/2 | 1.0/1 | 1.0 | 0.0 | 349.0 | 5.2e-05 | 1.207 | — |
-| calculadora | facil | 3 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 571.0 | 8.6e-05 | 3.034 | — |
-| calculadora | facil | 3 | team_contract | 2/2 | 1.0/1 | 3.0 | 0.0 | 1386.0 | 0.000208 | 5.665 | — |
-| iban | media | 1 | single_agent | 2/2 | 2.0/2 | 1.5 | 0.5 | 877.0 | 0.000131 | 3.486 | — |
-| iban | media | 1 | team_contract | 0/2 | 1.0/2 | 1.0 | 0.0 | 433.5 | 6.5e-05 | 1.899 | el criterio de la tarea falló (ver el log en el detalle) |
-| notas | media | 2 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 550.0 | 8.2e-05 | 2.82 | — |
-| notas | media | 2 | team_contract | 2/2 | 1.0/1 | 2.0 | 0.0 | 906.5 | 0.000136 | 3.779 | — |
-| login | dificil | 1 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 636.5 | 9.5e-05 | 3.316 | — |
-| login | dificil | 1 | team_contract | 2/2 | 1.0/1 | 1.0 | 0.0 | 458.0 | 6.9e-05 | 1.959 | — |
-| csv | dificil | 3 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 658.0 | 9.9e-05 | 3.024 | — |
-| csv | dificil | 3 | team_contract | 0/2 | 0.0/1 | 5.0 | 2.0 | 2636.5 | 0.000396 | 7.303 | la unidad agotó sus reintentos |
-| gestor | dificil | 8 | single_agent | 0/2 | 0.0/1 | 2.0 | 1.0 | 4760.0 | 0.000714 | 30.18 | el modo de un solo agente no tiene un segundo agente a quien cambiar |
-| gestor | dificil | 8 | team_contract | 0/2 | 0.0/1 | 9.0 | 2.5 | 6818.5 | 0.001023 | 21.855 | el criterio de la tarea falló (ver el log en el detalle) · la unidad agotó sus reintentos |
+| suma | trivial | 1 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 391.5 | 5.1e-05 | 1.048 | — |
+| suma | trivial | 1 | team_contract | 2/2 | 1.0/1 | 1.0 | 0.0 | 465.5 | 6.1e-05 | 1.176 | — |
+| calculadora | facil | 3 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 992.5 | 0.000129 | 2.093 | — |
+| calculadora | facil | 3 | team_contract | 2/2 | 1.0/1 | 3.0 | 0.0 | 1944.5 | 0.000253 | 3.338 | — |
+| iban | media | 1 | single_agent | 2/2 | 2.0/2 | 1.0 | 0.0 | 1283.0 | 0.000167 | 2.896 | — |
+| iban | media | 1 | team_contract | 0/2 | 1.0/2 | 1.0 | 0.0 | 4582.0 | 0.000596 | 14.831 | el criterio de la tarea falló (ver el log en el detalle) |
+| notas | media | 2 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 1114.0 | 0.000145 | 1.794 | — |
+| notas | media | 2 | team_contract | 2/2 | 1.0/1 | 2.0 | 0.0 | 2206.5 | 0.000287 | 4.455 | — |
+| login | dificil | 1 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 1587.0 | 0.000206 | 4.363 | — |
+| login | dificil | 1 | team_contract | 2/2 | 1.0/1 | 1.0 | 0.0 | 1782.5 | 0.000232 | 3.925 | — |
+| csv | dificil | 3 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 2528.0 | 0.000329 | 7.245 | — |
+| csv | dificil | 3 | team_contract | 2/2 | 1.0/1 | 3.0 | 0.0 | 4048.5 | 0.000526 | 9.082 | — |
+| gestor | dificil | 8 | single_agent | 2/2 | 1.0/1 | 1.0 | 0.0 | 10249.5 | 0.001332 | 30.619 | — |
+| gestor | dificil | 8 | team_contract | 2/2 | 1.0/1 | 8.5 | 0.5 | 50104.0 | 0.006514 | 143.969 | — |
 
 «Criterios pasados» son los criterios de la tarea que pasó **ese** modo (media por ejecución): `sin ejecutar` significa que la ejecución no llegó a juzgarse, no que fallara.
 
@@ -55,21 +55,21 @@ El motivo de cada fallo y —en el modo de equipo— el estado, los intentos y e
 
 ### suma — `single_agent` (un solo agente, sin contrato)
 
-- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 373 tokens · coste 5.6e-05 · 1.208 s · ficheros escritos: sumar.py
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 397 tokens · coste 5.2e-05 · 1.077 s · ficheros escritos: sumar.py
   - Criterios:
     - pasa: `python3 -c "from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0"`
-- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 373 tokens · coste 5.6e-05 · 1.289 s · ficheros escritos: sumar.py
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 386 tokens · coste 5e-05 · 1.019 s · ficheros escritos: sumar.py
   - Criterios:
     - pasa: `python3 -c "from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0"`
 
 ### suma — `team_contract` (equipo con contrato)
 
-- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 349 tokens · coste 5.2e-05 · 1.243 s · ficheros escritos: sumar.py
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 506 tokens · coste 6.6e-05 · 0.947 s · ficheros escritos: sumar.py
   - Criterios:
     - pasa: `python3 -c "from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0"`
   - Unidades:
     - `u1` · ag-1 · entregada · 1 intento · sin motivo
-- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 349 tokens · coste 5.2e-05 · 1.171 s · ficheros escritos: sumar.py
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 425 tokens · coste 5.5e-05 · 1.406 s · ficheros escritos: sumar.py
   - Criterios:
     - pasa: `python3 -c "from sumar import sumar; assert sumar(2, 3) == 5; assert sumar(-1, 1) == 0"`
   - Unidades:
@@ -77,23 +77,23 @@ El motivo de cada fallo y —en el modo de equipo— el estado, los intentos y e
 
 ### calculadora — `single_agent` (un solo agente, sin contrato)
 
-- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 571 tokens · coste 8.6e-05 · 2.207 s · ficheros escritos: sumar_restar.py, multiplicar_dividir.py, calculadora.py
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 866 tokens · coste 0.000113 · 2.450 s · ficheros escritos: sumar_restar.py, multiplicar_dividir.py, calculadora.py
   - Criterios:
     - pasa: `python3 -c "from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4"`
-- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 571 tokens · coste 8.6e-05 · 3.862 s · ficheros escritos: sumar_restar.py, multiplicar_dividir.py, calculadora.py
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 1119 tokens · coste 0.000145 · 1.736 s · ficheros escritos: sumar_restar.py, multiplicar_dividir.py, calculadora.py
   - Criterios:
     - pasa: `python3 -c "from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4"`
 
 ### calculadora — `team_contract` (equipo con contrato)
 
-- **Ejecución 1**: **pasa** · 3 intentos · 0 reintentos · 1386 tokens · coste 0.000208 · 5.692 s · ficheros escritos: sumar_restar.py, multiplicar_dividir.py, calculadora.py
+- **Ejecución 1**: **pasa** · 3 intentos · 0 reintentos · 1911 tokens · coste 0.000248 · 3.419 s · ficheros escritos: sumar_restar.py, multiplicar_dividir.py, calculadora.py
   - Criterios:
     - pasa: `python3 -c "from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4"`
   - Unidades:
     - `u1` · ag-1 · entregada · 1 intento · sin motivo
     - `u2` · ag-2 · entregada · 1 intento · sin motivo
     - `u3` · ag-6 · entregada · 1 intento · sin motivo
-- **Ejecución 2**: **pasa** · 3 intentos · 0 reintentos · 1386 tokens · coste 0.000208 · 5.639 s · ficheros escritos: sumar_restar.py, multiplicar_dividir.py, calculadora.py
+- **Ejecución 2**: **pasa** · 3 intentos · 0 reintentos · 1978 tokens · coste 0.000257 · 3.256 s · ficheros escritos: sumar_restar.py, multiplicar_dividir.py, calculadora.py
   - Criterios:
     - pasa: `python3 -c "from calculadora import sumar, restar, multiplicar, dividir; assert sumar(2, 3) == 5; assert restar(5, 2) == 3; assert multiplicar(3, 4) == 12; assert dividir(8, 2) == 4"`
   - Unidades:
@@ -103,50 +103,50 @@ El motivo de cada fallo y —en el modo de equipo— el estado, los intentos y e
 
 ### iban — `single_agent` (un solo agente, sin contrato)
 
-- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 582 tokens · coste 8.7e-05 · 2.862 s · ficheros escritos: iban.py
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 1474 tokens · coste 0.000192 · 3.473 s · ficheros escritos: iban.py
   - Criterios:
     - pasa: `python3 -c "from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'"`
     - pasa: `python3 -c "from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')"`
-- **Ejecución 2**: **pasa** · 2 intentos · 1 reintento · 1172 tokens · coste 0.000176 · 4.111 s · ficheros escritos: iban.py
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 1092 tokens · coste 0.000142 · 2.319 s · ficheros escritos: iban.py
   - Criterios:
     - pasa: `python3 -c "from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'"`
     - pasa: `python3 -c "from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')"`
 
 ### iban — `team_contract` (equipo con contrato)
 
-- **Ejecución 1**: **fallida** · 1 intento · 0 reintentos · 433 tokens · coste 6.5e-05 · 1.931 s · ficheros escritos: iban.py
+- **Ejecución 1**: **fallida** · 1 intento · 0 reintentos · 7027 tokens · coste 0.000914 · 24.080 s · ficheros escritos: iban.py
   - Criterios:
     - pasa: `python3 -c "from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'"`
     - falla: `python3 -c "from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')"`
-      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333') ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/iban/team_contract/r1/iban.py)`
+      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333') ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-q0cd9j2k/iban/team_contract/r1/iban.py)…[recortado: 433 caracteres]`
   - Unidades:
     - `u1` · ag-1 · entregada · 1 intento · sin motivo
-- **Ejecución 2**: **fallida** · 1 intento · 0 reintentos · 434 tokens · coste 6.5e-05 · 1.867 s · ficheros escritos: iban.py
+- **Ejecución 2**: **fallida** · 1 intento · 0 reintentos · 2137 tokens · coste 0.000278 · 5.582 s · ficheros escritos: iban.py
   - Criterios:
     - pasa: `python3 -c "from iban import normalizar_iban; assert normalizar_iban('es91 2100 0418 4502 0005 1332') == 'ES9121000418450200051332'"`
     - falla: `python3 -c "from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333')"`
-      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333') ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4/iban/team_contract/r2/iban.py)`
+      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> from iban import iban_valido; assert iban_valido('ES9121000418450200051332'); assert not iban_valido('ES9121000418450200051333') ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ImportError: cannot import name 'iban_valido' from 'iban' (/private/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-q0cd9j2k/iban/team_contract/r2/iban.py)`
   - Unidades:
     - `u1` · ag-1 · entregada · 1 intento · sin motivo
 
 ### notas — `single_agent` (un solo agente, sin contrato)
 
-- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 550 tokens · coste 8.2e-05 · 2.715 s · ficheros escritos: estadisticas.py, informe.py
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 1131 tokens · coste 0.000147 · 1.867 s · ficheros escritos: estadisticas.py, informe.py
   - Criterios:
     - pasa: `python3 -c "from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto"`
-- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 550 tokens · coste 8.2e-05 · 2.926 s · ficheros escritos: estadisticas.py, informe.py
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 1097 tokens · coste 0.000143 · 1.721 s · ficheros escritos: estadisticas.py, informe.py
   - Criterios:
     - pasa: `python3 -c "from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto"`
 
 ### notas — `team_contract` (equipo con contrato)
 
-- **Ejecución 1**: **pasa** · 2 intentos · 0 reintentos · 903 tokens · coste 0.000135 · 3.615 s · ficheros escritos: estadisticas.py, informe.py
+- **Ejecución 1**: **pasa** · 2 intentos · 0 reintentos · 2242 tokens · coste 0.000291 · 4.795 s · ficheros escritos: estadisticas.py, informe.py
   - Criterios:
     - pasa: `python3 -c "from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto"`
   - Unidades:
     - `u1` · ag-2 · entregada · 1 intento · sin motivo
     - `u2` · ag-6 · entregada · 1 intento · sin motivo
-- **Ejecución 2**: **pasa** · 2 intentos · 0 reintentos · 910 tokens · coste 0.000137 · 3.944 s · ficheros escritos: estadisticas.py, informe.py
+- **Ejecución 2**: **pasa** · 2 intentos · 0 reintentos · 2171 tokens · coste 0.000282 · 4.116 s · ficheros escritos: estadisticas.py, informe.py
   - Criterios:
     - pasa: `python3 -c "from informe import resumen; texto = resumen([5, 7, 9]); assert '7' in texto and '7.0' in texto"`
   - Unidades:
@@ -155,21 +155,21 @@ El motivo de cada fallo y —en el modo de equipo— el estado, los intentos y e
 
 ### login — `single_agent` (un solo agente, sin contrato)
 
-- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 651 tokens · coste 9.8e-05 · 3.589 s · ficheros escritos: auth.py
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 1825 tokens · coste 0.000237 · 6.030 s · ficheros escritos: auth.py
   - Criterios:
     - pasa: `python3 -c "from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False"`
-- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 622 tokens · coste 9.3e-05 · 3.044 s · ficheros escritos: auth.py
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 1349 tokens · coste 0.000175 · 2.697 s · ficheros escritos: auth.py
   - Criterios:
     - pasa: `python3 -c "from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False"`
 
 ### login — `team_contract` (equipo con contrato)
 
-- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 457 tokens · coste 6.9e-05 · 2.066 s · ficheros escritos: auth.py
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 2035 tokens · coste 0.000265 · 4.479 s · ficheros escritos: auth.py
   - Criterios:
     - pasa: `python3 -c "from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False"`
   - Unidades:
     - `u1` · ag-4 · entregada · 1 intento · sin motivo
-- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 459 tokens · coste 6.9e-05 · 1.852 s · ficheros escritos: auth.py
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 1530 tokens · coste 0.000199 · 3.371 s · ficheros escritos: auth.py
   - Criterios:
     - pasa: `python3 -c "from auth import hash_password, verify_password, register; h = hash_password('secreta123'); assert h != 'secreta123'; assert verify_password('secreta123', h); assert not verify_password('otra', h); usuarios = {}; assert register(usuarios, 'a@b.c', 'corta') is False"`
   - Unidades:
@@ -177,81 +177,76 @@ El motivo de cada fallo y —en el modo de equipo— el estado, los intentos y e
 
 ### csv — `single_agent` (un solo agente, sin contrato)
 
-- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 658 tokens · coste 9.9e-05 · 2.923 s · ficheros escritos: parser.py, agregado.py, render.py
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 2451 tokens · coste 0.000319 · 5.056 s · ficheros escritos: parser.py, agregado.py, render.py
   - Criterios:
     - pasa: `python3 -c "from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\nmadrid,10\nlugo,5\nmadrid,7\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')"`
-- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 658 tokens · coste 9.9e-05 · 3.125 s · ficheros escritos: parser.py, agregado.py, render.py
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 2605 tokens · coste 0.000339 · 9.435 s · ficheros escritos: parser.py, agregado.py, render.py
   - Criterios:
     - pasa: `python3 -c "from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\nmadrid,10\nlugo,5\nmadrid,7\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')"`
 
 ### csv — `team_contract` (equipo con contrato)
 
-- **Ejecución 1**: **fallida** · 5 intentos · 2 reintentos · 2637 tokens · coste 0.000396 · 7.414 s · ficheros escritos: parser.py, agregado.py, render.py
+- **Ejecución 1**: **pasa** · 3 intentos · 0 reintentos · 3918 tokens · coste 0.000509 · 8.897 s · ficheros escritos: parser.py, agregado.py, render.py
   - Criterios:
-    - falla: `python3 -c "from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\nmadrid,10\nlugo,5\nmadrid,7\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')"`
-      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\nmadrid,10\nlugo,5\nmadrid,7\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17') ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~…[recortado: 441 caracteres]`
+    - pasa: `python3 -c "from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\nmadrid,10\nlugo,5\nmadrid,7\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')"`
   - Unidades:
     - `u1` · ag-3 · entregada · 1 intento · sin motivo
     - `u2` · ag-5 · entregada · 1 intento · sin motivo
-    - `u3` · ag-2 · escalada · 3 intentos · motivo: la unidad agotó sus reintentos
-- **Ejecución 2**: **fallida** · 5 intentos · 2 reintentos · 2636 tokens · coste 0.000395 · 7.191 s · ficheros escritos: parser.py, agregado.py, render.py
+    - `u3` · ag-2 · entregada · 1 intento · sin motivo
+- **Ejecución 2**: **pasa** · 3 intentos · 0 reintentos · 4179 tokens · coste 0.000543 · 9.268 s · ficheros escritos: parser.py, agregado.py, render.py
   - Criterios:
-    - falla: `python3 -c "from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\nmadrid,10\nlugo,5\nmadrid,7\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')"`
-      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\nmadrid,10\nlugo,5\nmadrid,7\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17') ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~…[recortado: 441 caracteres]`
+    - pasa: `python3 -c "from parser import leer_csv; from agregado import sumar_por; from render import render; filas = leer_csv('ciudad,ventas\nmadrid,10\nlugo,5\nmadrid,7\n'); assert sumar_por(filas, 'ventas') == {'madrid': 17, 'lugo': 5}; assert render({'lugo': 5, 'madrid': 17}).splitlines()[0].endswith('17')"`
   - Unidades:
     - `u1` · ag-3 · entregada · 1 intento · sin motivo
     - `u2` · ag-5 · entregada · 1 intento · sin motivo
-    - `u3` · ag-2 · escalada · 3 intentos · motivo: la unidad agotó sus reintentos
+    - `u3` · ag-2 · entregada · 1 intento · sin motivo
 
 ### gestor — `single_agent` (un solo agente, sin contrato)
 
-- **Ejecución 1**: **fallida** · 2 intentos · 1 reintento · 4760 tokens · coste 0.000714 · 29.906 s · ficheros escritos: modelos.py, validacion.py, almacen.py, filtros.py, informe.py, exportador.py, servicio.py, cli.py
-  - Motivo: `el modo de un solo agente no tiene un segundo agente a quien cambiar`
+- **Ejecución 1**: **pasa** · 1 intento · 0 reintentos · 8603 tokens · coste 0.001118 · 16.636 s · ficheros escritos: modelos.py, validacion.py, almacen.py, filtros.py, informe.py, exportador.py, servicio.py, cli.py
   - Criterios:
-    - falla: `python3 -c "import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()"`
-      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alt…[recortado: 866 caracteres]`
-- **Ejecución 2**: **fallida** · 2 intentos · 1 reintento · 4760 tokens · coste 0.000714 · 30.455 s · ficheros escritos: modelos.py, validacion.py, almacen.py, filtros.py, informe.py, exportador.py, servicio.py, cli.py
-  - Motivo: `el modo de un solo agente no tiene un segundo agente a quien cambiar`
+    - pasa: `python3 -c "import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()"`
+- **Ejecución 2**: **pasa** · 1 intento · 0 reintentos · 11896 tokens · coste 0.001546 · 44.601 s · ficheros escritos: modelos.py, validacion.py, almacen.py, filtros.py, informe.py, exportador.py, servicio.py, cli.py
   - Criterios:
-    - falla: `python3 -c "import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()"`
-      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alt…[recortado: 1110 caracteres]`
+    - pasa: `python3 -c "import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()"`
 
 ### gestor — `team_contract` (equipo con contrato)
 
-- **Ejecución 1**: **fallida** · 11 intentos · 3 reintentos · 8439 tokens · coste 0.001266 · 28.016 s · ficheros escritos: modelos.py, validacion.py, almacen.py, filtros.py, informe.py, exportador.py, servicio.py, cli.py
+- **Ejecución 1**: **pasa** · 9 intentos · 1 reintento · 58535 tokens · coste 0.00761 · 180.024 s · ficheros escritos: modelos.py, validacion.py, almacen.py, filtros.py, informe.py, exportador.py, servicio.py, cli.py
   - Criterios:
-    - falla: `python3 -c "import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()"`
-      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alt…[recortado: 641 caracteres]`
+    - pasa: `python3 -c "import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()"`
   - Unidades:
     - `u1` · ag-1 · entregada · 1 intento · sin motivo
     - `u2` · ag-2 · entregada · 1 intento · sin motivo
     - `u3` · ag-1 · entregada · 1 intento · sin motivo
     - `u4` · ag-2 · entregada · 1 intento · sin motivo
-    - `u5` · ag-1 · entregada · 3 intentos · sin motivo
+    - `u5` · ag-6 · entregada · 1 intento · sin motivo
     - `u6` · ag-6 · entregada · 1 intento · sin motivo
     - `u7` · ag-1 · entregada · 2 intentos · sin motivo
     - `u8` · ag-2 · entregada · 1 intento · sin motivo
-- **Ejecución 2**: **fallida** · 7 intentos · 2 reintentos · 5198 tokens · coste 0.00078 · 15.694 s · ficheros escritos: modelos.py, validacion.py, almacen.py, filtros.py, informe.py
+- **Ejecución 2**: **pasa** · 8 intentos · 0 reintentos · 41673 tokens · coste 0.005417 · 107.914 s · ficheros escritos: modelos.py, validacion.py, almacen.py, filtros.py, informe.py, exportador.py, servicio.py, cli.py
   - Criterios:
-    - falla: `python3 -c "import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()"`
-      - Log: `Traceback (most recent call last): File "<string>", line 1, in <module> import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alt…[recortado: 670 caracteres]`
+    - pasa: `python3 -c "import json; from servicio import Servicio; from filtros import por_prioridad; from exportador import a_json; s = Servicio(); a = s.agregar('comprar pan', 'alta', '2020-01-01'); b = s.agregar('pagar luz', 'baja'); assert a is not None and b is not None; assert len(s.pendientes()) == 2; assert por_prioridad(s.pendientes(), 'alta') == [a]; assert json.loads(a_json(s.pendientes()))[0]['titulo'] == 'comprar pan'; assert s.completar(a.id) is True; assert len(s.pendientes()) == 1; assert 'vencidas' in s.resumen().lower()"`
   - Unidades:
     - `u1` · ag-1 · entregada · 1 intento · sin motivo
     - `u2` · ag-2 · entregada · 1 intento · sin motivo
     - `u3` · ag-1 · entregada · 1 intento · sin motivo
     - `u4` · ag-2 · entregada · 1 intento · sin motivo
-    - `u5` · ag-1 · escalada · 3 intentos · motivo: la unidad agotó sus reintentos
+    - `u5` · ag-6 · entregada · 1 intento · sin motivo
+    - `u6` · ag-6 · entregada · 1 intento · sin motivo
+    - `u7` · ag-1 · entregada · 1 intento · sin motivo
+    - `u8` · ag-2 · entregada · 1 intento · sin motivo
 
 ## Agregado
 
 | Modo | Tareas | Tareas pasadas | Ejecuciones | Ejecuciones pasadas | Intentos (media) | Reintentos (media) | Tokens (media) | Coste (media) | Tiempo (media, s) |
 |---|---|---|---|---|---|---|---|---|---|
-| single_agent | 7 | 6 | 14 | 12 | 1.214 | 0.214 | 1203.643 | 0.000181 | 6.73 |
-| team_contract | 7 | 4 | 14 | 8 | 3.143 | 0.643 | 1855.429 | 0.000278 | 6.238 |
+| single_agent | 7 | 7 | 14 | 14 | 1.0 | 0.0 | 2592.214 | 0.000337 | 7.151 |
+| team_contract | 7 | 6 | 14 | 12 | 2.786 | 0.071 | 9304.786 | 0.00121 | 25.825 |
 
 ## Veredicto
 
-**Gana el agente solo: pasa los criterios en 6 de 7 tareas, frente a 4 de 7 del equipo con contrato.**
+**Gana el agente solo: pasa los criterios en 7 de 7 tareas, frente a 6 de 7 del equipo con contrato.**
 
 (Regla: gana el modo que pasa los criterios en más tareas; si los dos pasan en las mismas, empatan.)
 
@@ -263,13 +258,13 @@ El tamaño lo declara cada fixture: `pequena` (una a tres unidades, donde un sol
 
 | Tamaño | Modo | Tareas | Tareas pasadas | Ejecuciones pasadas | Intentos (media) | Reintentos (media) | Tokens (media) | Coste (media) | Tiempo (media, s) |
 |---|---|---|---|---|---|---|---|---|---|
-| pequena | single_agent | 6 | 6 | 12/12 | 1.083 | 0.083 | 610.917 | 9.2e-05 | 2.822 |
-| pequena | team_contract | 6 | 4 | 8/12 | 2.167 | 0.333 | 1028.25 | 0.000154 | 3.635 |
-| grande | single_agent | 1 | 0 | 0/2 | 2.0 | 1.0 | 4760.0 | 0.000714 | 30.18 |
-| grande | team_contract | 1 | 0 | 0/2 | 9.0 | 2.5 | 6818.5 | 0.001023 | 21.855 |
+| pequena | single_agent | 6 | 6 | 12/12 | 1.0 | 0.0 | 1316.0 | 0.000171 | 3.24 |
+| pequena | team_contract | 6 | 5 | 10/12 | 1.833 | 0.0 | 2504.917 | 0.000326 | 6.135 |
+| grande | single_agent | 1 | 1 | 2/2 | 1.0 | 0.0 | 10249.5 | 0.001332 | 30.619 |
+| grande | team_contract | 1 | 1 | 2/2 | 8.5 | 0.5 | 50104.0 | 0.006514 | 143.969 |
 
-- **`pequena`** (6 tareas, 1–3 unidades): Gana el agente solo: pasa los criterios en 6 de 6 tareas, frente a 4 de 6 del equipo con contrato.
-- **`grande`** (1 tarea, 8 unidades): Empatan: los dos modos pasan los criterios en 0 de 1 tareas.
+- **`pequena`** (6 tareas, 1–3 unidades): Gana el agente solo: pasa los criterios en 6 de 6 tareas, frente a 5 de 6 del equipo con contrato.
+- **`grande`** (1 tarea, 8 unidades): Empatan: los dos modos pasan los criterios en 1 de 1 tareas.
 
 ## Lo que este experimento NO puede concluir
 
@@ -287,7 +282,7 @@ El tamaño lo declara cada fixture: `pequena` (una a tres unidades, donde un sol
 ## Trazabilidad
 
 - Datos en crudo: `ab_composicion.json`
-- Workspaces: `/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-7jxzu7w4`
+- Workspaces: `/var/folders/zn/8zdchpwd167g2qwyjbhkbtsm0000gn/T/ab-composicion-q0cd9j2k`
 - Versión de las fixtures: `1`
 - Criterios usados:
   - `suma`:

@@ -1,10 +1,12 @@
 """Repositorio SQLAlchemy del contrato y su registro de artefactos."""
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from uuid import uuid4
 
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from coetus.execution.application.dtos.unit_title_dto import UnitTitleDTO
 from coetus.execution.application.interfaces.contract_repository import ContractRepository
 from coetus.execution.domain.entities.artifact import Artifact
 from coetus.execution.domain.entities.contract import Contract
@@ -226,6 +228,27 @@ class SQLAlchemyContractRepository(ContractRepository):
         )
         result = await self._session.execute(stmt)
         return int(result.scalar_one())
+
+    async def list_unit_titles(self, contract_ids: Sequence[str]) -> list[UnitTitleDTO]:
+        """Devuelve el título de las unidades de esos contratos en UNA consulta."""
+        stmt = (
+            select(
+                ContractUnitModel.contract_id,
+                ContractUnitModel.unit_id,
+                ContractUnitModel.title,
+            )
+            .where(ContractUnitModel.contract_id.in_(list(contract_ids)))
+            .order_by(ContractUnitModel.contract_id, ContractUnitModel.position)
+        )
+        result = await self._session.execute(stmt)
+        return [
+            UnitTitleDTO(
+                contract_id=row.contract_id,
+                unit_id=row.unit_id,
+                title=row.title,
+            )
+            for row in result
+        ]
 
     async def _load_units(self, contract_id: str) -> list[Unit]:
         """Carga las unidades del contrato ordenadas por posición."""

@@ -365,6 +365,7 @@ class FakeAgentRunner(AgentRunner):
         foreign_path: str | None = None,
         journal: list[str] | None = None,
         usage: TokenUsage | None = None,
+        error_usage: TokenUsage | None = None,
     ) -> None:
         self.contexts: list[AgentContext] = []
         self.workspaces: list[str] = []
@@ -372,6 +373,7 @@ class FakeAgentRunner(AgentRunner):
         self.foreign_path = foreign_path
         self.journal = journal if journal is not None else []
         self.usage = usage if usage is not None else TokenUsage.zero()
+        self.error_usage = error_usage
 
     async def run(self, context: AgentContext, workspace: str) -> AgentRunDTO:
         """Registra el contexto y devuelve sus artefactos como escritos."""
@@ -381,6 +383,8 @@ class FakeAgentRunner(AgentRunner):
         if self.foreign_path is not None:
             context.assert_can_write(self.foreign_path)
         if self.error is not None:
+            if self.error_usage is not None:
+                raise AgentRunError(str(self.error), usage=self.error_usage)
             raise self.error
         return AgentRunDTO(written_paths=list(context.artifacts), usage=self.usage)
 
@@ -509,6 +513,7 @@ class Wiring:
         agent_runner: AgentRunner | None = None,
         bus_factory: Callable[["InMemoryContractRepository"], EventBus] | None = None,
         usage: TokenUsage | None = None,
+        error_usage: TokenUsage | None = None,
         max_tokens: int = 0,
     ) -> None:
         self.journal: list[str] = []
@@ -519,6 +524,7 @@ class Wiring:
             foreign_path=foreign_path,
             journal=self.journal,
             usage=usage,
+            error_usage=error_usage,
         )
         self.verifier = FakeCriterionVerifier(
             failing=failing,
@@ -565,6 +571,7 @@ def _wiring(
     agent_runner: AgentRunner | None = None,
     bus_factory: Callable[["InMemoryContractRepository"], EventBus] | None = None,
     usage: TokenUsage | None = None,
+    error_usage: TokenUsage | None = None,
     max_tokens: int = 0,
 ) -> Wiring:
     """Construye el grafo con un contrato y una ejecución por defecto."""
@@ -582,6 +589,7 @@ def _wiring(
         agent_runner=agent_runner,
         bus_factory=bus_factory,
         usage=usage,
+        error_usage=error_usage,
         max_tokens=max_tokens,
     )
 
@@ -1726,3 +1734,126 @@ class TestRunExecutionCriterionDefaultWhiteList:
 
         assert wiring.verifier.calls == []
         assert result.outcomes[0].status == "fallida"
+
+
+class TestRunExecutionUsageOnFailure:
+    async def test_a_rejected_write_still_records_the_known_usage(self) -> None:
+        """Un turno rechazado por una ruta ajena suma su uso conocido al gasto (C1, C3, C5)."""
+        usage = TokenUsage(input_tokens=100, output_tokens=50)
+        contract = _contract(units=[_unit("u1")], interfaces=[])
+        wiring = _wiring(
+            contract=contract,
+            execution=_execution(unit_ids=["u1"]),
+            agent_error=AgentRunError("la unidad u1 no posee el artefacto src/u9.py"),
+            error_usage=usage,
+        )
+
+        result = await wiring.task.execute("e1")
+
+        outcome = result.outcomes[0]
+        assert outcome.status == "fallida"
+        assert "src/u9.py" in outcome.reason
+        assert outcome.attempts[0].usage.total == 150
+        assert wiring.execution_repo.usage_updates == [usage]
+        assert wiring.execution_repo.execution.tokens_spent == usage
+        assert result.tokens.total == 150
+
+    async def test_an_unparseable_response_still_records_the_known_usage(self) -> None:
+        """Un turno cuya respuesta no se puede parsear suma su uso conocido al gasto (C2)."""
+        usage = TokenUsage(input_tokens=80, output_tokens=20)
+        contract = _contract(units=[_unit("u1")], interfaces=[])
+        wiring = _wiring(
+            contract=contract,
+            execution=_execution(unit_ids=["u1"]),
+            agent_error=AgentRunError("respuesta inválida del agente: Extra data"),
+            error_usage=usage,
+        )
+
+        result = await wiring.task.execute("e1")
+
+        outcome = result.outcomes[0]
+        assert outcome.status == "fallida"
+        assert outcome.attempts[0].usage.total == 100
+        assert wiring.execution_repo.execution.tokens_spent == usage
+
+    async def test_the_spent_is_the_sum_of_the_known_usages_of_a_failed_run(self) -> None:
+        """El gasto de la ejecución es la suma de los usos conocidos de los turnos pagados (C5)."""
+        usage = TokenUsage(input_tokens=100, output_tokens=50)
+        contract = _contract(units=[_unit("u1"), _unit("u2")], interfaces=[])
+        wiring = _wiring(
+            contract=contract,
+            execution=_execution(unit_ids=["u1", "u2"]),
+            agent_error=AgentRunError("el modelo no respondió"),
+            error_usage=usage,
+        )
+
+        result = await wiring.task.execute("e1")
+
+        assert [outcome.status for outcome in result.outcomes] == ["fallida", "fallida"]
+        assert [outcome.attempts[0].usage.total for outcome in result.outcomes] == [150, 150]
+        assert wiring.execution_repo.execution.tokens_spent == TokenUsage(200, 100)
+        assert result.tokens.total == 300
+
+    async def test_the_ceiling_counts_the_usage_of_a_failed_unit(self) -> None:
+        """El techo se mide contra el gasto completo: el uso de un fallo también lo agota (C6)."""
+        usage = TokenUsage(input_tokens=100, output_tokens=50)
+        contract = _contract(units=[_unit("u1"), _unit("u2")], interfaces=[])
+        wiring = _wiring(
+            contract=contract,
+            execution=_execution(unit_ids=["u1", "u2"]),
+            agent_error=AgentRunError("el modelo no respondió"),
+            error_usage=usage,
+            max_tokens=150,
+        )
+
+        result = await wiring.task.execute("e1")
+
+        assert result.outcomes[0].status == "fallida"
+        assert result.outcomes[1].status == "escalada"
+        assert result.outcomes[1].reason == TOKEN_BUDGET_EXHAUSTED_REASON
+        assert [context.unit_id for context in wiring.runner.contexts] == ["u1"]
+        assert wiring.execution_repo.execution.tokens_spent == usage
+
+    async def test_an_escalated_unit_records_the_usage_of_its_attempts(self) -> None:
+        """Una unidad que escala por presupuesto suma el uso de todos sus intentos (C3)."""
+        usage = TokenUsage(input_tokens=100, output_tokens=50)
+        wiring = _repair_wiring(plan={_criterion("u1"): [1, 1, 1, 1]}, usage=usage)
+
+        result = await wiring.task.execute("e1")
+
+        outcome = result.outcomes[0]
+        assert outcome.status == "escalada"
+        assert [attempt.usage.total for attempt in outcome.attempts] == [150, 150, 150]
+        assert outcome.tokens.total == 450
+        assert wiring.execution_repo.execution.tokens_spent == TokenUsage(300, 150)
+        assert result.tokens.total == 450
+
+    async def test_an_interface_broken_unit_records_the_usage_of_its_attempt(self) -> None:
+        """Una unidad que escala por una interfaz rota suma el uso de su intento (C3)."""
+        usage = TokenUsage(input_tokens=100, output_tokens=50)
+        wiring = _repair_wiring(plan={_criterion("u1"): [2]}, usage=usage)
+
+        result = await wiring.task.execute("e1")
+
+        outcome = result.outcomes[0]
+        assert outcome.status == "escalada"
+        assert outcome.reason == INTERFACE_BROKEN_REASON
+        assert outcome.attempts[0].usage.total == 150
+        assert wiring.execution_repo.execution.tokens_spent == usage
+        assert result.tokens.total == 150
+
+    async def test_an_unknown_usage_records_nothing(self) -> None:
+        """Sin uso que leer, el fallo no inventa ninguna cifra: el gasto queda como estaba (C4)."""
+        contract = _contract(units=[_unit("u1")], interfaces=[])
+        wiring = _wiring(
+            contract=contract,
+            execution=_execution(unit_ids=["u1"]),
+            agent_error=AgentRunError("el modelo no respondió"),
+        )
+
+        result = await wiring.task.execute("e1")
+
+        assert result.outcomes[0].status == "fallida"
+        assert result.outcomes[0].attempts[0].usage.total == 0
+        assert wiring.execution_repo.usage_updates == []
+        assert wiring.execution_repo.execution.tokens_spent == TokenUsage.zero()

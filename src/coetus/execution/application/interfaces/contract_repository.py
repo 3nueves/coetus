@@ -1,6 +1,8 @@
 """Puerto de persistencia del contrato y su registro de artefactos."""
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
 
+from coetus.execution.application.dtos.unit_title_dto import UnitTitleDTO
 from coetus.execution.domain.entities.contract import Contract
 from coetus.execution.domain.entities.unit import Unit
 
@@ -31,3 +33,8 @@ class ContractRepository(ABC):
 
     @abstractmethod
     async def count_units(self, contract_id: str) -> int: ...
+
+    @abstractmethod
+    async def list_unit_titles(self, contract_ids: Sequence[str]) -> list[UnitTitleDTO]:
+        """Devuelve el título de las unidades de varios contratos en una sola consulta."""
+        ...

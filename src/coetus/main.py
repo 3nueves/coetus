@@ -28,6 +28,9 @@ from coetus.execution.infrastructure.presentation.routes import router as contra
 from coetus.execution.infrastructure.presentation.routes_executions import (
     router as executions_router,
 )
+from coetus.execution.infrastructure.presentation.routes_tablero import (
+    router as tablero_router,
+)
 from coetus.execution.infrastructure.repositories.contract_repository import (
     SQLAlchemyContractRepository,
 )
@@ -152,6 +155,7 @@ def create_app() -> FastAPI:
     app.include_router(teams_router)
     app.include_router(contracts_router)
     app.include_router(executions_router)
+    app.include_router(tablero_router)
 
     @app.get("/healthz", tags=["health"])
     async def healthz() -> dict[str, str]:

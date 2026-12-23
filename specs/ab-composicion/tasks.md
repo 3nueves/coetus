@@ -247,6 +247,11 @@
   equipo con contrato**; por tamaño, las seis pequeñas dan agente solo 6/6 frente a equipo 4/6 y la
   grande (`gestor`, 8 unidades) **empata: los dos modos fallan la barra** (ver
   `progress/impl_ab-composicion.md`).
+  **Actualización (2026-12-22):** el comando se ha vuelto a ejecutar después con otros modelos, así que
+  el informe **vigente** en `progress/ab_composicion.md` es otra pasada (`deepseek/deepseek-v4.1-flash`,
+  2026-12-21: «gana el agente solo **7 de 7** frente a 6 de 7 del equipo»). La **dirección del resultado
+  no cambia** con ninguno de los motores probados. La anotación de arriba queda como la primera pasada
+  de referencia (gpt-4o-mini).
 - [x] T22 — `./init.sh` en verde y la suite completa (los tests de `tests/scripts/` nuevos y **ningún**
   test existente tocado). Anotar el número de tests de partida y el final. Cubre: R37.
 - [x] T23 — `ruff check src tests alembic scripts` limpio. Cubre: R39.

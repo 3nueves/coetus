@@ -284,7 +284,7 @@
         "El experimento es reproducible con el mismo modelo y el mismo contrato",
         "El informe queda en progress/ y no se inventan conclusiones: si no hay diferencia, se dice"
       ],
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": 16,
@@ -299,7 +299,7 @@
         "No necesita build ni dependencias de frontend",
         "No cambia el contrato HTTP existente de la API"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": 17,
@@ -312,6 +312,23 @@
         "InfrastructureException existe en el shared kernel y se usa donde corresponde, o desaparece de conventions.md (decision documentada)",
         "Los dos ayudantes duplicados se unifican en el shared kernel o se justifica por que se quedan duplicados",
         "La suite sigue verde"
+      ],
+      "status": "done"
+    },
+    {
+      "id": 18,
+      "name": "gasto-sin-perdidas",
+      "sdd": false,
+      "title": "Gasto sin perdidas: el techo cuenta todos los turnos que se pagan",
+      "description": "El techo de tokens de una ejecucion subestima porque hay una rama de salida que se traga el gasto: cuando el modelo contesta y su respuesta se rechaza (una ruta no declarada, o un JSON ilegible), run_execution sale por el except antes de registrar el uso, asi que esos tokens se pagaron y no se cuentan. El uso conocido de un turno debe registrarse siempre, y el techo debe compararse contra el gasto completo de la ejecucion.",
+      "acceptance": [
+        "CUANDO el modelo contesta y su escritura se rechaza porque una ruta no esta declarada, el uso conocido de ese turno se suma al gasto de la ejecucion",
+        "CUANDO el modelo contesta y su respuesta no se puede parsear, el uso conocido de ese turno se suma al gasto de la ejecucion",
+        "El uso se contabiliza en todas las ramas de salida de una unidad (entregada, criterio fallido, escalada, interfaz rota), no solo en las que acaban bien",
+        "SI el proveedor no reporta el uso y no se puede estimar ENTONCES no se inventa ninguna cifra: la unidad falla con su motivo y el gasto queda como estaba",
+        "El gasto acumulado de la ejecucion es siempre mayor o igual que la suma de los usos conocidos de los turnos que se pagaron",
+        "El techo EXECUTION_MAX_TOKENS se evalua contra ese gasto completo: una ejecucion que lo agota escala con el motivo del presupuesto agotado",
+        "El contrato HTTP existente no cambia"
       ],
       "status": "done"
     }
