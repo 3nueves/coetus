@@ -35,6 +35,12 @@ class SQLAlchemyTeamRepository(TeamRepository):
         result = await self._session.execute(stmt)
         return [self.model_to_entity(model) for model in result.scalars().all()]
 
+    async def list_assigned_task_ids(self) -> set[str]:
+        """Devuelve los identificadores de las tareas que ya tienen equipo."""
+        stmt = select(TeamModel.task_id).distinct()
+        result = await self._session.execute(stmt)
+        return set(result.scalars().all())
+
     @staticmethod
     def entity_to_model(team: Team, task_id: str) -> TeamModel:
         """Convierte la entidad de dominio en modelo SQLAlchemy."""

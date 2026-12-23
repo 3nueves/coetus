@@ -253,7 +253,7 @@
         "El reparto global reutiliza la composicion local: no reimplementa afinidad ni cobertura",
         "El contrato HTTP existente no cambia"
       ],
-      "status": "spec_ready"
+      "status": "done"
     },
     {
       "id": 14,
@@ -299,7 +299,7 @@
         "No necesita build ni dependencias de frontend",
         "No cambia el contrato HTTP existente de la API"
       ],
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": 17,
@@ -329,6 +329,40 @@
         "El gasto acumulado de la ejecucion es siempre mayor o igual que la suma de los usos conocidos de los turnos que se pagaron",
         "El techo EXECUTION_MAX_TOKENS se evalua contra ese gasto completo: una ejecucion que lo agota escala con el motivo del presupuesto agotado",
         "El contrato HTTP existente no cambia"
+      ],
+      "status": "done"
+    },
+    {
+      "id": 19,
+      "name": "frontend-crud",
+      "sdd": true,
+      "title": "Frontend CRUD: la cara del producto (Next.js)",
+      "description": "Hoy el producto es una API: para crear una tarea, componer el equipo, redactar el contrato y lanzar una ejecucion hay que hacer curl. El diseno (§4.1) pide una pantalla 1 («un cuadro de texto y un boton») y el tablero de la #16 es la pantalla 2. Este frontend, en Next.js/React/TypeScript y como app aparte, da la cara del producto: un CRUD sobre sus entidades (agentes, tareas, equipos, contratos, ejecuciones) para listar, crear, ver y editar, mas la pantalla del flujo (frase -> equipo explicado -> contrato -> lanzar). Decision del humano (2026-12-22): app aparte, no HTML servido por FastAPI. **Vive en `web/` dentro de este repositorio**, no en un repo aparte (decidido el 2026-12-22). Orden acordado: despues de la #13 y la #14.",
+      "acceptance": [
+        "App Next.js/React/TypeScript aparte, que habla con la API por HTTP; el backend no sirve su HTML",
+        "CORS de la API configurado para el origen del frontend",
+        "Listado y detalle de las entidades del producto (agentes, tareas, contratos, ejecuciones) contra los endpoints reales, sin inventarse campos",
+        "Pantalla del flujo: una frase -> el equipo compuesto con su explicacion -> el borrador del contrato -> lanzar la ejecucion",
+        "El tablero de la #16 queda enlazado o integrado desde el frontend",
+        "Si el CRUD necesita endpoints que hoy no existen (listar contratos, listar ejecuciones, editar o borrar), se anaden a la API y openapi.yaml se regenera: el contrato crece, no se rompe",
+        "El backend no cambia ninguna ruta, metodo ni campo ya existente"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 20,
+      "name": "motivo-reparto-parcial",
+      "sdd": false,
+      "title": "Motivo del reparto parcial: decir la causa real",
+      "description": "Cuando el reparto global no puede colocar una tarea porque TODOS los agentes que cubren su nivel hard ya estan asignados en el mismo reparto, el motivo que devuelve dice «ningun agente del catalogo cubre el arquetipo hard: X» — pero el catalogo SI lo cubre: esta ocupado. El caso de uso le pasa a compose_team solo el subconjunto LIBRE del catalogo (assign_teams.py:137/155) y reutiliza el texto de UncoveredHardArchetypeError (:167), que habla del catalogo. El motivo debe distinguir las dos causas: (a) el catalogo no tiene a nadie para ese nivel; (b) todos los que lo cubren estan ocupados. Detectado probando la #13 en vivo (reparto de 8 tareas con 4 agentes).",
+      "acceptance": [
+        "CUANDO una tarea no se pueda colocar porque todos los agentes del catalogo que cubren su nivel hard ya estan asignados en el mismo reparto, el motivo DEBE decir que estan ocupados, no que el catalogo no los tenga",
+        "CUANDO una tarea no se pueda colocar porque el catalogo no tiene ningun agente que cubra su nivel hard, el motivo DEBE seguir diciendo que el catalogo no lo cubre",
+        "El motivo de cada caso DEBE nombrar el arquetipo hard requerido",
+        "Hay un test con MAS tareas que agentes (el agotamiento), que hoy no existe: el reparto coloca las que puede y las demas vuelven con el motivo de ocupacion",
+        "El reparto parcial sigue sin tumbar la operacion: la respuesta sigue siendo 200 con el resultado por tarea",
+        "El contrato HTTP existente no cambia: los campos de la respuesta son los mismos y openapi.yaml queda byte a byte igual",
+        "El modo local (POST /api/v1/teams/compose) no cambia"
       ],
       "status": "done"
     }

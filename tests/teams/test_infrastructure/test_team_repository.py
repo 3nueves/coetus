@@ -61,3 +61,25 @@ class TestSQLAlchemyTeamRepository:
         repository = SQLAlchemyTeamRepository(db_session)
 
         assert await repository.list_by_task("task-1") == []
+
+    async def test_lists_the_task_ids_that_already_have_a_team(
+        self, db_session: AsyncSession
+    ) -> None:
+        """Los identificadores de tareas con equipo salen una vez, sin repetir."""
+        repository = SQLAlchemyTeamRepository(db_session)
+        await repository.save(_team("team-1"), "task-1")
+        await repository.save(_team("team-2"), "task-1")
+        await repository.save(_team("team-3"), "task-2")
+
+        assigned = await repository.list_assigned_task_ids()
+
+        assert assigned == {"task-1", "task-2"}
+
+    async def test_a_task_without_a_team_is_not_listed(self, db_session: AsyncSession) -> None:
+        """Una tarea sin equipo no aparece en los identificadores repartidos."""
+        repository = SQLAlchemyTeamRepository(db_session)
+        await repository.save(_team("team-1"), "task-1")
+
+        assigned = await repository.list_assigned_task_ids()
+
+        assert "task-2" not in assigned

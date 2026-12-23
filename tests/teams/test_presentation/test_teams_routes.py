@@ -140,3 +140,43 @@ class TestComposeTeamEndpoint:
         response = await client.post("/api/v1/teams/compose", json={})
 
         assert response.status_code == 422
+
+    async def test_the_local_composition_endpoint_keeps_its_response(
+        self, client: AsyncClient
+    ) -> None:
+        """El modo local sigue devolviendo equipo, puntuación, candidatos y explicación."""
+        app.dependency_overrides[get_compose_team] = lambda: FakeComposeTeam()
+
+        response = await client.post("/api/v1/teams/compose", json={"task_id": "t1"})
+
+        assert response.status_code == 200
+        body = response.json()
+        assert set(body) == {
+            "team_id",
+            "task_id",
+            "members",
+            "score",
+            "candidates",
+            "explanation",
+        }
+        assert body["members"] == [
+            {
+                "agent_id": "a1",
+                "agent_name": "a1",
+                "level": "hard",
+                "coverage": 1.0,
+                "hard": "astronaut",
+                "medium": "creative",
+                "soft": "symbolist",
+            }
+        ]
+        assert body["score"] == {
+            "coverage_hard": 1.0,
+            "coverage_medium": 0.75,
+            "coverage_soft": 0.5,
+            "coverage": 0.75,
+            "conviviality": 0.42,
+            "total": 1.17,
+        }
+        assert body["candidates"][0]["selected"] is True
+        assert body["explanation"]["lines"] == ["hard-hard con a1: 1.00"]

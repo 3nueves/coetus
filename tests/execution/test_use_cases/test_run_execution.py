@@ -1,7 +1,7 @@
 """Tests de la tarea de fondo que ejecuta un contrato, con fakes de los dos puertos."""
 import ast
 import inspect
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -14,6 +14,7 @@ from coetus.execution.application.commands.deliver_unit import DeliverUnit
 from coetus.execution.application.commands.reserve_artifact import ReserveArtifact
 from coetus.execution.application.dtos.agent_run_dto import AgentRunDTO
 from coetus.execution.application.dtos.criterion_result_dto import CriterionResultDTO
+from coetus.execution.application.dtos.unit_title_dto import UnitTitleDTO
 from coetus.execution.application.exceptions import AgentRunError
 from coetus.execution.application.interfaces.agent_catalog import AgentCatalog
 from coetus.execution.application.interfaces.agent_runner import AgentRunner
@@ -312,6 +313,19 @@ class InMemoryContractRepository(ContractRepository):
         """Cuenta las unidades del contrato."""
         return len(self.declarations.units)
 
+    async def list_unit_titles(self, contract_ids: Sequence[str]) -> list[UnitTitleDTO]:
+        """Devuelve el título de cada unidad declarada de los contratos pedidos."""
+        if self.declarations.id not in set(contract_ids):
+            return []
+        return [
+            UnitTitleDTO(
+                contract_id=self.declarations.id,
+                unit_id=unit.id,
+                title=unit.title,
+            )
+            for unit in self.declarations.units
+        ]
+
 
 class InMemoryExecutionRepository(ExecutionRepository):
     """Repositorio de ejecuciones en memoria con transiciones guardadas."""
@@ -354,6 +368,12 @@ class InMemoryExecutionRepository(ExecutionRepository):
             return False
         self.persisted_status = status
         return True
+
+    async def find_recent(self, limit: int) -> list[Execution]:
+        """Devuelve su ejecución si el límite lo permite; sin ejecución, nada."""
+        if self.execution is None or limit < 1:
+            return []
+        return [self.execution]
 
 
 class FakeAgentRunner(AgentRunner):

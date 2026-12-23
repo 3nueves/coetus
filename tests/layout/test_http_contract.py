@@ -16,6 +16,7 @@ EXPECTED_EXECUTION_PAIRS = {
     ("POST", "/api/v1/executions"),
     ("GET", "/api/v1/executions/{execution_id}"),
 }
+TEAMS_ASSIGN_PAIRS = {("POST", "/api/v1/teams/assign")}
 
 
 def _pairs() -> set[tuple[str, str]]:
@@ -33,7 +34,9 @@ def _pairs() -> set[tuple[str, str]]:
 
 def test_the_existing_http_contract_is_frozen() -> None:
     """Los endpoints de agents, tasks y teams no cambian."""
-    existing = {pair for pair in _pairs() if pair[1].startswith(EXISTING_PREFIXES)}
+    existing = {
+        pair for pair in _pairs() if pair[1].startswith(EXISTING_PREFIXES)
+    } - TEAMS_ASSIGN_PAIRS
 
     assert existing == EXISTING_PAIRS
 
@@ -48,3 +51,12 @@ def test_the_execution_routes_do_not_collide_with_the_existing_ones() -> None:
     assert contracts.isdisjoint(EXISTING_PAIRS)
     assert executions.isdisjoint(EXISTING_PAIRS)
     assert contracts.isdisjoint(executions)
+
+
+def test_the_assign_route_does_not_collide_with_the_existing_ones() -> None:
+    """La ruta de reparto global es nueva y no pisa ninguna ruta existente."""
+    assign = {pair for pair in _pairs() if pair[1].startswith("/api/v1/teams/assign")}
+
+    assert assign == TEAMS_ASSIGN_PAIRS
+    assert assign.isdisjoint(EXISTING_PAIRS)
+    assert assign.isdisjoint(EXPECTED_EXECUTION_PAIRS)

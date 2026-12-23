@@ -209,6 +209,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/teams/assign:
+    post:
+      tags:
+      - teams
+      summary: Assign Teams
+      description: Reparte todas las tareas sin equipo en una sola operación.
+      operationId: assign_teams_api_v1_teams_assign_post
+      parameters:
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssignmentResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /api/v1/contracts:
     post:
       tags:
@@ -592,6 +621,19 @@ components:
       - status
       title: ArtifactResponse
       description: Artefacto del contrato con su dueño y su estado.
+    AssignmentResponse:
+      properties:
+        assignments:
+          items:
+            $ref: '#/components/schemas/TaskAssignmentResponse'
+          type: array
+          title: Assignments
+      type: object
+      required:
+      - assignments
+      title: AssignmentResponse
+      description: 'Resultado del reparto global: una entrada por tarea, en el orden
+        del reparto.'
     CandidateScoreResponse:
       properties:
         agent_id:
@@ -622,6 +664,24 @@ components:
       - selected
       title: CandidateScoreResponse
       description: Puntuación de un candidato evaluado por el greedy.
+    CloneResponse:
+      properties:
+        agent_id:
+          type: string
+          title: Agent Id
+        agent_name:
+          type: string
+          title: Agent Name
+        cloned_from_agent_id:
+          type: string
+          title: Cloned From Agent Id
+      type: object
+      required:
+      - agent_id
+      - agent_name
+      - cloned_from_agent_id
+      title: CloneResponse
+      description: Clon que se usó para colocar una tarea must.
     ComposeTeamRequest:
       properties:
         task_id:
@@ -1019,6 +1079,58 @@ components:
       - path
       title: ReserveArtifactRequest
       description: Cuerpo de reserva de un artefacto.
+    TaskAssignmentResponse:
+      properties:
+        task_id:
+          type: string
+          title: Task Id
+        task_title:
+          type: string
+          title: Task Title
+        criticity:
+          type: string
+          title: Criticity
+        team_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Team Id
+        members:
+          items:
+            $ref: '#/components/schemas/TeamMemberResponse'
+          type: array
+          title: Members
+        score:
+          anyOf:
+          - $ref: '#/components/schemas/TeamScoreResponse'
+          - type: 'null'
+        explanation:
+          anyOf:
+          - $ref: '#/components/schemas/TeamExplanationResponse'
+          - type: 'null'
+        clone:
+          anyOf:
+          - $ref: '#/components/schemas/CloneResponse'
+          - type: 'null'
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+      type: object
+      required:
+      - task_id
+      - task_title
+      - criticity
+      - team_id
+      - members
+      - score
+      - explanation
+      - clone
+      - reason
+      title: TaskAssignmentResponse
+      description: 'Reparto de una tarea: su equipo con su porqué o el motivo por
+        el que no se pudo.'
     TaskListResponse:
       properties:
         items:

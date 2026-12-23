@@ -15,3 +15,6 @@ class TeamRepository(ABC):
 
     @abstractmethod
     async def list_by_task(self, task_id: str) -> list[Team]: ...
+
+    @abstractmethod
+    async def list_assigned_task_ids(self) -> set[str]: ...

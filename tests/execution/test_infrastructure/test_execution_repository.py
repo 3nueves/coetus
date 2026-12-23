@@ -385,3 +385,85 @@ class TestSQLAlchemyExecutionRepositoryUsage:
         for outcome in found.outcomes:
             summed = summed + outcome.tokens_spent
         assert found.tokens_spent == summed == total
+
+
+def _execution_at(execution_id: str, created_at: datetime) -> Execution:
+    """Construye una ejecución pendiente con su identificador y su instante de creación."""
+    return Execution(
+        id=execution_id,
+        contract_id="c1",
+        workspace=WorkspacePath(f"demo-{execution_id}"),
+        status=ExecutionStatus(PENDING_EXECUTION_STATUS),
+        unit_ids=["u1", "u2"],
+        outcomes=[],
+        created_at=created_at,
+        updated_at=created_at,
+        finished_at=None,
+    )
+
+
+class TestSQLAlchemyExecutionRepositoryRecent:
+    async def test_returns_the_newest_first(self, db_session: AsyncSession) -> None:
+        """find_recent devuelve las ejecuciones de la más nueva a la más antigua."""
+        repository = SQLAlchemyExecutionRepository(db_session)
+        base = datetime(2026, 1, 1, 10, 0, 0, tzinfo=timezone.utc)
+        await repository.save(_execution_at("e1", base))
+        await repository.save(_execution_at("e2", base.replace(minute=1)))
+        await repository.save(_execution_at("e3", base.replace(minute=2)))
+
+        recent = await repository.find_recent(10)
+
+        assert [execution.id for execution in recent] == ["e3", "e2", "e1"]
+
+    async def test_respects_the_limit(self, db_session: AsyncSession) -> None:
+        """find_recent no devuelve más filas que el límite pedido."""
+        repository = SQLAlchemyExecutionRepository(db_session)
+        base = datetime(2026, 1, 1, 10, 0, 0, tzinfo=timezone.utc)
+        await repository.save(_execution_at("e1", base))
+        await repository.save(_execution_at("e2", base.replace(minute=1)))
+        await repository.save(_execution_at("e3", base.replace(minute=2)))
+
+        recent = await repository.find_recent(2)
+
+        assert [execution.id for execution in recent] == ["e3", "e2"]
+
+    async def test_returns_an_empty_list_without_rows(self, db_session: AsyncSession) -> None:
+        """Sin ejecuciones guardadas, find_recent devuelve la lista vacía."""
+        repository = SQLAlchemyExecutionRepository(db_session)
+
+        assert await repository.find_recent(5) == []
+
+    async def test_reconstructs_the_whole_aggregate(self, db_session: AsyncSession) -> None:
+        """Reconstruye estado, motivo, intentos con su nivel y su log, y el log de la unidad."""
+        repository = SQLAlchemyExecutionRepository(db_session)
+        await repository.save(_execution())
+        await repository.mark_running("e1", datetime.now(timezone.utc))
+        attempts = [
+            _attempt(ORIGINAL_ATTEMPT, False, "a-u1"),
+            _attempt(RETRY_WITH_CONTEXT, True, "a-u1"),
+        ]
+        await repository.record_outcome(
+            "e1",
+            UnitOutcome.delivered("u1", "todo verde", attempts),
+            0,
+        )
+        await repository.record_outcome(
+            "e1",
+            UnitOutcome.failed("u2", "el criterio de la unidad falló", "1 failed"),
+            1,
+        )
+
+        recent = await repository.find_recent(5)
+
+        found = recent[0]
+        assert found.status.value == RUNNING_EXECUTION_STATUS
+        assert [outcome.unit_id for outcome in found.outcomes] == ["u1", "u2"]
+        first = found.outcomes[0]
+        assert first.status.value == "entregada"
+        assert first.criterion_log == "todo verde"
+        assert [attempt.level for attempt in first.attempts] == ["original", "n1"]
+        assert [attempt.criterion_log for attempt in first.attempts] == ["1 failed", "todo verde"]
+        second = found.outcomes[1]
+        assert second.status.value == "fallida"
+        assert second.reason == "el criterio de la unidad falló"
+        assert second.criterion_log == "1 failed"

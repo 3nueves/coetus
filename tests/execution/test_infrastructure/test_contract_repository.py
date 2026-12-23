@@ -43,11 +43,11 @@ def _unit(unit_id: str, paths: list[str], agent_id: str = "a1") -> Unit:
     )
 
 
-def _contract() -> Contract:
+def _contract(contract_id: str = "c1") -> Contract:
     """Construye un contrato de dos unidades y una interfaz."""
     now = datetime.now(timezone.utc)
     return Contract(
-        id="c1",
+        id=contract_id,
         task_id="t1",
         team_id="team-1",
         member_ids=["a1", "a2"],
@@ -263,3 +263,50 @@ class TestSQLAlchemyContractRepositoryRelease:
         repository = SQLAlchemyContractRepository(db_session)
 
         assert await repository.release_reserved_artifacts("missing") == []
+
+
+class TestSQLAlchemyContractRepositoryUnitTitles:
+    async def test_lists_the_titles_of_several_contracts_in_one_call(
+        self, db_session: AsyncSession
+    ) -> None:
+        """Los títulos de las unidades de dos contratos llegan en una sola llamada, en orden."""
+        repository = SQLAlchemyContractRepository(db_session)
+        await repository.save(_contract())
+        await repository.save(_contract(contract_id="c2"))
+
+        titles = await repository.list_unit_titles(["c1", "c2"])
+
+        assert [(title.contract_id, title.unit_id) for title in titles] == [
+            ("c1", "u1"),
+            ("c1", "u2"),
+            ("c2", "u1"),
+            ("c2", "u2"),
+        ]
+        assert [title.title for title in titles] == [
+            "unidad u1",
+            "unidad u2",
+            "unidad u1",
+            "unidad u2",
+        ]
+
+    async def test_a_contract_without_units_contributes_no_rows(
+        self, db_session: AsyncSession
+    ) -> None:
+        """Un contrato guardado sin unidades no aporta ninguna fila."""
+        repository = SQLAlchemyContractRepository(db_session)
+        empty = _contract(contract_id="c2")
+        empty.units = []
+        empty.interfaces = []
+        await repository.save(_contract())
+        await repository.save(empty)
+
+        titles = await repository.list_unit_titles(["c2"])
+
+        assert titles == []
+
+    async def test_an_unknown_contract_invents_no_title(self, db_session: AsyncSession) -> None:
+        """Un identificador inexistente no inventa títulos y no falla."""
+        repository = SQLAlchemyContractRepository(db_session)
+        await repository.save(_contract())
+
+        assert await repository.list_unit_titles(["missing"]) == []
